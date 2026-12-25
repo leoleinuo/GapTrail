@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>GapTrail · Find product gaps in GitHub issues</title>
+<meta name="description" content="Explore recurring requests across open-source projects. Compare open and closed GitHub issues and export a research brief with links.">
+<meta name="theme-color" content="#0c0e11">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23101217'/%3E%3Cpath stroke='%23ff9146' stroke-width='5' fill='none' d='M5 29L17 10l5 8m-7 11L27 10l9 17H24'/%3E%3C/svg%3E">
+<style>@@style.css@@</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"><path d="M2 28 16 4l5 8m-7 16L27 5l11 22H24"/></svg>GapTrail</div>
+ <nav><button id="guide"></button><button id="history"></button><a class="source" href="https://github.com/leoleinuo/GapTrail" target="_blank" rel="noopener noreferrer" aria-label="GapTrail on GitHub" title="GitHub"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16"/></svg><span>GitHub</span></a><button id="lang"></button></nav>
+</div></header>
+<main class="wrap">
+ <section class="hero">
+  <svg id="terrain" viewBox="0 0 640 201" aria-hidden="true"></svg>
+  <div class="kicker"><i></i> GITHUB ISSUE RESEARCH</div>
+  <h1 id="heroTitle"></h1>
+  <form id="search" autocomplete="off">
+   <div class="searchbox"><label id="marker" for="idea"></label><input id="idea" maxlength="180" required><button class="primary" id="run"></button></div>
+   <div class="assist"><button type="button" id="terms"></button><button type="button" id="target"></button></div>
+  </form>
+  <p id="notice" role="status" hidden></p>
+ </section>
+ <section class="summary" aria-labelledby="heading">
+   <div class="line summaryline"><div><h2 id="heading"></h2><div id="source"></div></div>
+   <div class="line controls"><select id="age" class="secondary"></select><button class="secondary" id="compare"></button><button class="secondary" id="download"></button></div></div>
+   <div id="repos"></div>
+   <div id="warnings" role="status"></div>
+ </section>
+ <div class="board">
+  <section class="panel rank" id="rank"></section>
+  <section class="panel detail" id="detail" tabindex="-1"></section>
+ </div>
+ <footer><span>GapTrail &nbsp;/&nbsp; v0.1</span><span id="footnote"></span><button id="reset"></button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-title"><div class="line"><h2 id="modal-title"></h2><button id="close"></button></div><div id="modal-body"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="application/json" id="initial">@@payload@@</script>
+<script>
+@@core.js@@
+@@app.js@@
+</script>
+</body></html>

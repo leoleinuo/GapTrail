@@ -1,0 +1,1433 @@
+{
+  "query": "AI meeting transcription",
+  "date": "2026-12-25",
+  "repos": [
+    {
+      "name": "Zackriya-Solutions/meetily",
+      "stars": 33719,
+      "description": "Privacy-first AI meeting note taker for Windows, macOS and Linux. Free, open source (MIT). On-device Whisper/Parakeet transcription and speaker diarization, no meeting bot. Open-source alternative to Granola, Otter and Fireflies. https://me",
+      "pushed": "2026-12-25"
+    },
+    {
+      "name": "FrigadeHQ/yogurt",
+      "stars": 5347,
+      "description": "Private AI meeting notes that stay on your computer. No meeting bot. Free and open source for Mac, Windows and Linux. An alternative to Granola, Otter and Fireflies.",
+      "pushed": "2026-12-25"
+    },
+    {
+      "name": "Vexa-ai/vexa",
+      "stars": 3116,
+      "description": "Open-source meeting transcription API for Google Meet, Microsoft Teams & Zoom. Auto-join bots, real-time WebSocket transcripts, MCP server for AI agents. Self-host or use hosted SaaS.",
+      "pushed": "2026-12-25"
+    },
+    {
+      "name": "iamsrikanthnani/pluely",
+      "stars": 2840,
+      "description": "Pluely is the AI assistant that stays on top of everything you do. Live transcription, instant answers, meeting recaps and screen understanding in one lightweight overlay for meetings, calls, coding and research. Built with Tauri for macOS,",
+      "pushed": "2026-10-26"
+    },
+    {
+      "name": "silverstein/minutes",
+      "stars": 1661,
+      "description": "Open-source, local-first Granola/Otter alternative that Claude Code, Codex, Cursor, and any MCP client can query. Meetings, calls, and voice memos transcribed on-device into markdown you own.",
+      "pushed": "2026-12-24"
+    }
+  ],
+  "issues": [
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 32,
+      "title": "Linux suport",
+      "state": "open",
+      "updated": "2025-10-23",
+      "votes": 32,
+      "comments": 8,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 226,
+      "title": "[FEATURE] - Identify the speaker in the transcriptions",
+      "state": "open",
+      "updated": "2026-10-08",
+      "votes": 15,
+      "comments": 1,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 376,
+      "title": "[BUG] - Cannot change Meeting Recordings folder location in Community Edition - only \"Open\" button available",
+      "state": "open",
+      "updated": "2026-04-02",
+      "votes": 13,
+      "comments": 1,
+      "reason": null
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 261,
+      "title": "Choose the speech model, or use your own model file",
+      "state": "open",
+      "updated": "2026-12-22",
+      "votes": 13,
+      "comments": 9,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 243,
+      "title": "[FEATURE] Make summary templates configurable",
+      "state": "open",
+      "updated": "2026-03-23",
+      "votes": 11,
+      "comments": 7,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 230,
+      "title": "Speaker Diarization / Identification",
+      "state": "open",
+      "updated": "2026-12-12",
+      "votes": 8,
+      "comments": 20,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 301,
+      "title": "[FEATURE] Custom OpenAI Compatible API Option for TRANSCRIPTIONS",
+      "state": "open",
+      "updated": "2026-05-21",
+      "votes": 8,
+      "comments": 4,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 333,
+      "title": "[BUG] Meetly not using CUDA/GPU with provided models",
+      "state": "open",
+      "updated": "2026-04-03",
+      "votes": 6,
+      "comments": 4,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 411,
+      "title": "Add dark mode support",
+      "state": "open",
+      "updated": "2026-10-13",
+      "votes": 6,
+      "comments": 2,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 210,
+      "title": "[FEATURE] Offload Summary and Transcription URLs to OpenAI compatible api endpoints",
+      "state": "open",
+      "updated": "2025-11-03",
+      "votes": 5,
+      "comments": 5,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 449,
+      "title": "[FEATURE] Connect with Google Calendar to automatic recording start and stop.",
+      "state": "open",
+      "updated": "2026-04-28",
+      "votes": 4,
+      "comments": 1,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 218,
+      "title": "[FEATURE] Auto Record - Detect Meeting",
+      "state": "open",
+      "updated": "2026-05-18",
+      "votes": 4,
+      "comments": 5,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 377,
+      "title": "[Feature Request] Enable direct inline editing of transcripts for re-summarization",
+      "state": "open",
+      "updated": "2026-03-06",
+      "votes": 4,
+      "comments": 6,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 474,
+      "title": "[FEATURE] Meeting Domain vocabulary hints for Whisper (initial_prompt)",
+      "state": "open",
+      "updated": "2026-08-23",
+      "votes": 4,
+      "comments": 2,
+      "reason": null
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 90,
+      "title": "Connect Google Calendar directly with Sign in with Google (read-only, no Yogurt server)",
+      "state": "open",
+      "updated": "2026-12-11",
+      "votes": 4,
+      "comments": 3,
+      "reason": null
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 63,
+      "title": "Correcting misheard words in a transcript",
+      "state": "open",
+      "updated": "2026-12-22",
+      "votes": 4,
+      "comments": 2,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 250,
+      "title": "[FEATURE] Android build",
+      "state": "open",
+      "updated": "2025-11-13",
+      "votes": 3,
+      "comments": 0,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 424,
+      "title": "[FEATURE] Folder Structure for Organizing Recordings & Notes",
+      "state": "open",
+      "updated": "2026-10-13",
+      "votes": 3,
+      "comments": 1,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 387,
+      "title": "Feature request: Automatic meeting detection and recording",
+      "state": "open",
+      "updated": "2026-10-30",
+      "votes": 3,
+      "comments": 13,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 863,
+      "title": "[FEATURE] User-configurable summary generation timeout",
+      "state": "open",
+      "updated": "2026-12-07",
+      "votes": 3,
+      "comments": 2,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 355,
+      "title": "[FEATURE] Add dark theme / dark mode support",
+      "state": "open",
+      "updated": "2026-10-13",
+      "votes": 3,
+      "comments": 3,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 56,
+      "title": "Identify Attendees Based on Voice",
+      "state": "open",
+      "updated": "2026-10-08",
+      "votes": 3,
+      "comments": 5,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 171,
+      "title": "Quality of meeting minutes",
+      "state": "open",
+      "updated": "2026-12-20",
+      "votes": 3,
+      "comments": 7,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 135,
+      "title": "[BUG] - Recording + transcribing doesn't work.. (Win11)",
+      "state": "open",
+      "updated": "2026-12-20",
+      "votes": 3,
+      "comments": 10,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 169,
+      "title": "[BUG] Error generating summary with gpt-oss:20b",
+      "state": "open",
+      "updated": "2026-12-20",
+      "votes": 3,
+      "comments": 3,
+      "reason": null
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 2059,
+      "title": "[Hosted] Google Meet stopped joining Nov 12: HTTP 403 / name input timeout; Zoom works",
+      "state": "open",
+      "updated": "2026-12-24",
+      "votes": 2,
+      "comments": 3,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 77,
+      "title": "Doesn't support macOS intel?",
+      "state": "open",
+      "updated": "2025-04-23",
+      "votes": 2,
+      "comments": 1,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 235,
+      "title": "[FEATURE] Option to Prompt the Summary style",
+      "state": "open",
+      "updated": "2025-11-05",
+      "votes": 2,
+      "comments": 0,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 337,
+      "title": "Selective Input/Output Audio Capture + Muted-Mic Awareness",
+      "state": "open",
+      "updated": "2026-03-08",
+      "votes": 2,
+      "comments": 1,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 305,
+      "title": "[BUG] Cannot build on linux with amd gpu",
+      "state": "open",
+      "updated": "2026-06-03",
+      "votes": 2,
+      "comments": 5,
+      "reason": "reopened"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 531,
+      "title": "Auto-stop recording after configurable inactivity timeout",
+      "state": "open",
+      "updated": "2026-06-26",
+      "votes": 2,
+      "comments": 1,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 338,
+      "title": "[FEATURE] Disable Transcription",
+      "state": "open",
+      "updated": "2026-06-30",
+      "votes": 2,
+      "comments": 8,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 66,
+      "title": "what if support CosyVoice that will better",
+      "state": "open",
+      "updated": "2026-07-07",
+      "votes": 2,
+      "comments": 1,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 55,
+      "title": "Run with local Ollama",
+      "state": "open",
+      "updated": "2026-07-15",
+      "votes": 2,
+      "comments": 6,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 343,
+      "title": "[FEATURE] Optional tray icon visibility and safer minimize-to-tray behavior",
+      "state": "open",
+      "updated": "2026-02-09",
+      "votes": 2,
+      "comments": 0,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 585,
+      "title": "Add Persian (fa) to summary language options",
+      "state": "open",
+      "updated": "2026-07-08",
+      "votes": 2,
+      "comments": 1,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 260,
+      "title": "[FEATURE] Requests for hot keys ",
+      "state": "open",
+      "updated": "2026-08-03",
+      "votes": 2,
+      "comments": 1,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 426,
+      "title": "Bug: cidre dependency breaks Linux builds — not platform-gated to macOS",
+      "state": "open",
+      "updated": "2026-10-12",
+      "votes": 2,
+      "comments": 4,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 393,
+      "title": "[FEATURE] Merge Meetings – Ability to combine consecutive meetings into a single meeting via UI",
+      "state": "open",
+      "updated": "2026-03-09",
+      "votes": 2,
+      "comments": 0,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 357,
+      "title": "[FEATURE] Add Live Editing of Transcript",
+      "state": "open",
+      "updated": "2026-02-18",
+      "votes": 2,
+      "comments": 0,
+      "reason": null
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 64,
+      "title": "Feature request: Delete recordings after set time",
+      "state": "open",
+      "updated": "2026-11-21",
+      "votes": 2,
+      "comments": 1,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 152,
+      "title": "[FEATURE] Add integration with AWS Bedrock models",
+      "state": "open",
+      "updated": "2025-08-15",
+      "votes": 2,
+      "comments": 0,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 312,
+      "title": "[FEATURE] Use Laptop NPU for Local Whisper Models",
+      "state": "open",
+      "updated": "2026-01-21",
+      "votes": 2,
+      "comments": 0,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 383,
+      "title": "[BUG] System sound not captured on pipewire (Linux)",
+      "state": "open",
+      "updated": "2026-12-20",
+      "votes": 2,
+      "comments": 2,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 273,
+      "title": "[BUG] [Linux] System audio capture not available",
+      "state": "open",
+      "updated": "2026-12-20",
+      "votes": 2,
+      "comments": 1,
+      "reason": null
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 375,
+      "title": "Upload transcripts to Google Drive or Object Storage",
+      "state": "open",
+      "updated": "2026-12-15",
+      "votes": 2,
+      "comments": 0,
+      "reason": null
+    },
+    {
+      "repo": "silverstein/minutes",
+      "number": 268,
+      "title": "Feature Request: Possibility to change the standard title of a recording",
+      "state": "open",
+      "updated": "2026-10-27",
+      "votes": 1,
+      "comments": 2,
+      "reason": null
+    },
+    {
+      "repo": "silverstein/minutes",
+      "number": 411,
+      "title": "Make the 'winning combo' (parakeet + native call capture) the macOS flagship default — evaluation + phased plan",
+      "state": "open",
+      "updated": "2026-10-27",
+      "votes": 1,
+      "comments": 2,
+      "reason": null
+    },
+    {
+      "repo": "silverstein/minutes",
+      "number": 867,
+      "title": "Opt-in auto-record / auto-stop on detected calls (Microsoft Teams first)",
+      "state": "open",
+      "updated": "2026-10-15",
+      "votes": 1,
+      "comments": 2,
+      "reason": null
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 374,
+      "title": "[Feature] Vexa meeting bot pod label configuration",
+      "state": "open",
+      "updated": "2026-10-30",
+      "votes": 1,
+      "comments": 4,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 108,
+      "title": "[FEATURE] access to saved audio",
+      "state": "open",
+      "updated": "2025-11-07",
+      "votes": 1,
+      "comments": 9,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 247,
+      "title": "[BUG] pnpm run tauri:build fails: static export times out",
+      "state": "open",
+      "updated": "2025-11-11",
+      "votes": 1,
+      "comments": 0,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 246,
+      "title": "[FEATURE] use llama.cpp for local transcription",
+      "state": "open",
+      "updated": "2025-12-30",
+      "votes": 1,
+      "comments": 1,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 431,
+      "title": "[BUG] Getting issues in transcription from OpenAI compatible",
+      "state": "open",
+      "updated": "2026-05-06",
+      "votes": 1,
+      "comments": 3,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 219,
+      "title": "[FEATURE] Calendar integration",
+      "state": "open",
+      "updated": "2026-03-03",
+      "votes": 1,
+      "comments": 2,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 274,
+      "title": "[FEATURE] use custom openai endpoints",
+      "state": "open",
+      "updated": "2026-02-23",
+      "votes": 1,
+      "comments": 1,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 335,
+      "title": "[FEATURE] VibeVoice-ASR for speaker diarization and domain-specific terminology",
+      "state": "open",
+      "updated": "2026-04-17",
+      "votes": 1,
+      "comments": 4,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 422,
+      "title": "[FEATURE] Select default meeting template for summary generation?",
+      "state": "open",
+      "updated": "2026-04-12",
+      "votes": 1,
+      "comments": 2,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 405,
+      "title": "[BUG] Gemma3:4b Unabled to load while generating summary",
+      "state": "open",
+      "updated": "2026-05-11",
+      "votes": 1,
+      "comments": 4,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 327,
+      "title": "[FEATURE] Include Noise Cancelling Functions",
+      "state": "open",
+      "updated": "2026-02-03",
+      "votes": 1,
+      "comments": 0,
+      "reason": null
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 233,
+      "title": "[FEATURE] Multi-Language Support for Summaries",
+      "state": "closed",
+      "updated": "2026-07-12",
+      "votes": 16,
+      "comments": 12,
+      "reason": "completed"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 254,
+      "title": "[BUG] App does not request microphone permission MacOs",
+      "state": "closed",
+      "updated": "2026-09-16",
+      "votes": 12,
+      "comments": 17,
+      "reason": "completed"
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 25,
+      "title": "Run transcription and notes on your own server or with your own API key",
+      "state": "closed",
+      "updated": "2026-12-20",
+      "votes": 11,
+      "comments": 8,
+      "reason": "completed"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 238,
+      "title": "[FEATURE] Offline/already recorded meetings processing",
+      "state": "closed",
+      "updated": "2026-03-11",
+      "votes": 9,
+      "comments": 4,
+      "reason": "completed"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 413,
+      "title": "[FEATURE] Change summary output language",
+      "state": "closed",
+      "updated": "2026-07-27",
+      "votes": 7,
+      "comments": 3,
+      "reason": "completed"
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 29,
+      "title": "Feature request: Transcription-only mode — let users opt out of the notes model entirely",
+      "state": "closed",
+      "updated": "2026-12-25",
+      "votes": 7,
+      "comments": 5,
+      "reason": "completed"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 20,
+      "title": "Req to support Windows",
+      "state": "closed",
+      "updated": "2025-03-03",
+      "votes": 6,
+      "comments": 6,
+      "reason": "duplicate"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 167,
+      "title": "[FEATURE] Auto start backend",
+      "state": "closed",
+      "updated": "2025-10-27",
+      "votes": 5,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 120,
+      "title": "[FEATURE] Integrate parakeet as an alternative to whisper",
+      "state": "closed",
+      "updated": "2026-09-18",
+      "votes": 5,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 126,
+      "title": "GPU SUPPORT SOLUTION",
+      "state": "closed",
+      "updated": "2026-09-18",
+      "votes": 5,
+      "comments": 2,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 251,
+      "title": "[BUG] Brew Cask Installation Fails with 404 Error Due to Incorrect Asset Filename",
+      "state": "closed",
+      "updated": "2026-12-20",
+      "votes": 5,
+      "comments": 3,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 29,
+      "title": "Windows Support",
+      "state": "closed",
+      "updated": "2025-03-03",
+      "votes": 4,
+      "comments": 3,
+      "reason": "completed"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 161,
+      "title": "[BUG] Transcript doesn't work with bluetooth headset Jabra",
+      "state": "closed",
+      "updated": "2025-10-24",
+      "votes": 4,
+      "comments": 2,
+      "reason": "completed"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 111,
+      "title": "so many problem in this project",
+      "state": "closed",
+      "updated": "2026-10-15",
+      "votes": 4,
+      "comments": 5,
+      "reason": "completed"
+    },
+    {
+      "repo": "iamsrikanthnani/pluely",
+      "number": 287,
+      "title": "[BUG] ctrl + backslash does not work on Windows.",
+      "state": "closed",
+      "updated": "2026-09-21",
+      "votes": 3,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "iamsrikanthnani/pluely",
+      "number": 27,
+      "title": "Google Gemini API requests return 404",
+      "state": "closed",
+      "updated": "2025-09-04",
+      "votes": 3,
+      "comments": 5,
+      "reason": "completed"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 66,
+      "title": "Bot successfully joins Microsoft Teams meeting but crashes during audio setup phase with CSP error.",
+      "state": "closed",
+      "updated": "2026-02-04",
+      "votes": 3,
+      "comments": 3,
+      "reason": "completed"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 21,
+      "title": "Linux support",
+      "state": "closed",
+      "updated": "2025-02-25",
+      "votes": 3,
+      "comments": 4,
+      "reason": "duplicate"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 22,
+      "title": "Support for working with local models using ollama, Lmstudio, anythingLLM etc.",
+      "state": "closed",
+      "updated": "2026-01-12",
+      "votes": 3,
+      "comments": 4,
+      "reason": "completed"
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 12,
+      "title": "Brew installer",
+      "state": "closed",
+      "updated": "2026-11-19",
+      "votes": 3,
+      "comments": 5,
+      "reason": "completed"
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 33,
+      "title": "Feature request - Delete meeting recordings",
+      "state": "closed",
+      "updated": "2026-11-15",
+      "votes": 3,
+      "comments": 2,
+      "reason": "completed"
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 47,
+      "title": "Add a Local AI section to Settings",
+      "state": "closed",
+      "updated": "2026-11-22",
+      "votes": 3,
+      "comments": 2,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "iamsrikanthnani/pluely",
+      "number": 204,
+      "title": "[BUG] Unable to capture system screen recording",
+      "state": "closed",
+      "updated": "2026-07-14",
+      "votes": 2,
+      "comments": 3,
+      "reason": "completed"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 83,
+      "title": "Bot gets automatically kicked out from the google meet",
+      "state": "closed",
+      "updated": "2026-04-25",
+      "votes": 2,
+      "comments": 11,
+      "reason": "completed"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 117,
+      "title": "[BUG] Macos M3 Brew fails with \"ccache: command not found\" even if ccache available and in path",
+      "state": "closed",
+      "updated": "2025-10-25",
+      "votes": 2,
+      "comments": 4,
+      "reason": "completed"
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 118,
+      "title": "Feature request: mute/unmute microphone during recording",
+      "state": "closed",
+      "updated": "2026-11-24",
+      "votes": 2,
+      "comments": 2,
+      "reason": "completed"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 318,
+      "title": "[BUG] Transcription model not ready",
+      "state": "closed",
+      "updated": "2026-09-12",
+      "votes": 2,
+      "comments": 8,
+      "reason": "completed"
+    },
+    {
+      "repo": "Zackriya-Solutions/meetily",
+      "number": 116,
+      "title": "[BUG] API Key error when generating notes through Ollama",
+      "state": "closed",
+      "updated": "2026-09-18",
+      "votes": 2,
+      "comments": 5,
+      "reason": "completed"
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 56,
+      "title": "Feature request: customized system prompt for meeting summary",
+      "state": "closed",
+      "updated": "2026-11-19",
+      "votes": 2,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 73,
+      "title": "Feature request: Release notes that say what changed before I update",
+      "state": "closed",
+      "updated": "2026-12-07",
+      "votes": 2,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "silverstein/minutes",
+      "number": 69,
+      "title": "Linux: capture audio from PipeWire monitor sources",
+      "state": "closed",
+      "updated": "2026-04-16",
+      "votes": 1,
+      "comments": 3,
+      "reason": "completed"
+    },
+    {
+      "repo": "silverstein/minutes",
+      "number": 405,
+      "title": "Docs feel a bit sprawling — thoughts on a lightweight folder structure?",
+      "state": "closed",
+      "updated": "2026-07-07",
+      "votes": 1,
+      "comments": 2,
+      "reason": "completed"
+    },
+    {
+      "repo": "silverstein/minutes",
+      "number": 62,
+      "title": "PipeWire auto-detection for --call on Linux",
+      "state": "closed",
+      "updated": "2026-07-17",
+      "votes": 1,
+      "comments": 8,
+      "reason": "completed"
+    },
+    {
+      "repo": "silverstein/minutes",
+      "number": 245,
+      "title": "Speaker attribution can override identity.name with a name discussed in transcript",
+      "state": "closed",
+      "updated": "2026-09-23",
+      "votes": 1,
+      "comments": 4,
+      "reason": "completed"
+    },
+    {
+      "repo": "iamsrikanthnani/pluely",
+      "number": 149,
+      "title": "[FEATURE] Better rendering of ASCII diagrams",
+      "state": "closed",
+      "updated": "2026-01-13",
+      "votes": 1,
+      "comments": 0,
+      "reason": "completed"
+    },
+    {
+      "repo": "iamsrikanthnani/pluely",
+      "number": 150,
+      "title": "[BUG] Dashboard white screen",
+      "state": "closed",
+      "updated": "2026-01-14",
+      "votes": 1,
+      "comments": 0,
+      "reason": "completed"
+    },
+    {
+      "repo": "iamsrikanthnani/pluely",
+      "number": 154,
+      "title": "...",
+      "state": "closed",
+      "updated": "2026-01-14",
+      "votes": 1,
+      "comments": 0,
+      "reason": "completed"
+    },
+    {
+      "repo": "iamsrikanthnani/pluely",
+      "number": 220,
+      "title": "[BUG] Local Ollama unable to use",
+      "state": "closed",
+      "updated": "2026-03-05",
+      "votes": 1,
+      "comments": 0,
+      "reason": "duplicate"
+    },
+    {
+      "repo": "iamsrikanthnani/pluely",
+      "number": 246,
+      "title": "Proposal: OpenAI OAuth support as an extension of the existing OpenAI provider",
+      "state": "closed",
+      "updated": "2026-07-14",
+      "votes": 1,
+      "comments": 0,
+      "reason": "completed"
+    },
+    {
+      "repo": "iamsrikanthnani/pluely",
+      "number": 191,
+      "title": "[FEATURE] Compatibility for Realtime Endpoint Support regarding STT providers",
+      "state": "closed",
+      "updated": "2026-07-14",
+      "votes": 1,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "iamsrikanthnani/pluely",
+      "number": 190,
+      "title": "[FEATURE] Dynamic AI Model Selection via Overlay UI",
+      "state": "closed",
+      "updated": "2026-07-14",
+      "votes": 1,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "iamsrikanthnani/pluely",
+      "number": 15,
+      "title": "Not invisible enough",
+      "state": "closed",
+      "updated": "2025-09-04",
+      "votes": 1,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "iamsrikanthnani/pluely",
+      "number": 3,
+      "title": "AI providers - more options",
+      "state": "closed",
+      "updated": "2025-09-04",
+      "votes": 1,
+      "comments": 2,
+      "reason": "completed"
+    },
+    {
+      "repo": "iamsrikanthnani/pluely",
+      "number": 292,
+      "title": "[BUG]  CTRL + BACKLASH shortcut not working to hide pluely",
+      "state": "closed",
+      "updated": "2026-09-21",
+      "votes": 1,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "iamsrikanthnani/pluely",
+      "number": 71,
+      "title": "[BUG] Perplexity custom API key integration gives 400 message about alternating messages",
+      "state": "closed",
+      "updated": "2025-10-03",
+      "votes": 1,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 170,
+      "title": "Bot resource optimization: 81% CPU / 75% memory reduction for transcription-only bots",
+      "state": "closed",
+      "updated": "2026-04-24",
+      "votes": 1,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 161,
+      "title": "Accept raw meeting URL on POST /bots endpoint",
+      "state": "closed",
+      "updated": "2026-04-25",
+      "votes": 1,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 53,
+      "title": "Bug: Bot doesn't join when meeting is marked as \"open\" + Questions on self-hosting and pricing",
+      "state": "closed",
+      "updated": "2026-02-04",
+      "votes": 1,
+      "comments": 0,
+      "reason": "completed"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 544,
+      "title": "gateway: no pre-auth per-IP throttle or auto-ban at the 0.12 edge — an invalid-key flood from one IP reaches admin-api unthrottled (0.10.7's merged guard layer, #465, was lost in the carve)",
+      "state": "closed",
+      "updated": "2026-07-13",
+      "votes": 1,
+      "comments": 0,
+      "reason": "completed"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 68,
+      "title": "Error running on M1 Mac",
+      "state": "closed",
+      "updated": "2026-02-04",
+      "votes": 1,
+      "comments": 0,
+      "reason": "completed"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 73,
+      "title": "Build fails on Apple Silicon",
+      "state": "closed",
+      "updated": "2025-11-05",
+      "votes": 1,
+      "comments": 0,
+      "reason": "duplicate"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 171,
+      "title": "[Bug] Teams bot always exits with admission_false_positive — never actually joins meeting",
+      "state": "closed",
+      "updated": "2026-07-12",
+      "votes": 1,
+      "comments": 11,
+      "reason": "completed"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 2,
+      "title": "chrome extension integration with new api",
+      "state": "closed",
+      "updated": "2026-01-27",
+      "votes": 1,
+      "comments": 0,
+      "reason": "completed"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 168,
+      "title": "voice_agent_enabled defaults to True — all bots stream avatars unnecessarily",
+      "state": "closed",
+      "updated": "2026-07-04",
+      "votes": 1,
+      "comments": 2,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 148,
+      "title": "Research: Alternative local transcription models (Parakeet, Voxtral, VibeVoice)",
+      "state": "closed",
+      "updated": "2026-07-04",
+      "votes": 1,
+      "comments": 4,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 252,
+      "title": "epic: Teams reliability — admission, avatar, chat, and join-modal handling",
+      "state": "closed",
+      "updated": "2026-07-04",
+      "votes": 1,
+      "comments": 0,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 339,
+      "title": "Zoom Web: Join Audio confirmation fails after toolbar appears joined, causing needs_human_help and 0 transcripts",
+      "state": "closed",
+      "updated": "2026-07-04",
+      "votes": 1,
+      "comments": 1,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 262,
+      "title": "epic: Meeting video recording — validation + DoDs (depends on #246)",
+      "state": "closed",
+      "updated": "2026-07-04",
+      "votes": 1,
+      "comments": 0,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 98,
+      "title": "Support authenticated bots (Google Meet / Teams)",
+      "state": "closed",
+      "updated": "2026-07-04",
+      "votes": 1,
+      "comments": 2,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 482,
+      "title": "API keys from vexa.ai/account return 401",
+      "state": "closed",
+      "updated": "2026-07-10",
+      "votes": 1,
+      "comments": 1,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 320,
+      "title": "After meeting settings",
+      "state": "closed",
+      "updated": "2026-12-24",
+      "votes": 0,
+      "comments": 5,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 359,
+      "title": "Voice print for speakers in group/room",
+      "state": "closed",
+      "updated": "2026-12-24",
+      "votes": 0,
+      "comments": 1,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 147,
+      "title": "Automatically detect meetings: On/off",
+      "state": "closed",
+      "updated": "2026-12-24",
+      "votes": 0,
+      "comments": 11,
+      "reason": "completed"
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 83,
+      "title": "Windows: no speaker names from Teams (desktop and web in Chrome), and Teams on the web is read as Meet",
+      "state": "closed",
+      "updated": "2026-12-24",
+      "votes": 0,
+      "comments": 30,
+      "reason": "completed"
+    },
+    {
+      "repo": "FrigadeHQ/yogurt",
+      "number": 82,
+      "title": "Freezing issue",
+      "state": "closed",
+      "updated": "2026-12-24",
+      "votes": 0,
+      "comments": 11,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 1846,
+      "title": "[Hosted] 97642175943 Audio lost",
+      "state": "closed",
+      "updated": "2026-12-23",
+      "votes": 0,
+      "comments": 2,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 1848,
+      "title": "bot(teams): Threat alert when admitting bot to join a meeting",
+      "state": "closed",
+      "updated": "2026-12-23",
+      "votes": 0,
+      "comments": 2,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 1825,
+      "title": "[read-only MCP health check] handshake incomplete: NO_RESPONSE",
+      "state": "closed",
+      "updated": "2026-12-23",
+      "votes": 0,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 2124,
+      "title": "Community macOS companion for self-hosted Vexa Lite: menu-bar app, CLI, Colima stack, v0.12.29 patches",
+      "state": "closed",
+      "updated": "2026-12-23",
+      "votes": 0,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 2130,
+      "title": "Listed on JustMCP: Vexa",
+      "state": "closed",
+      "updated": "2026-12-23",
+      "votes": 0,
+      "comments": 1,
+      "reason": "completed"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 1669,
+      "title": "Feature Suggestion: Optional token metering & paid API key support via `neuforge-pay`",
+      "state": "closed",
+      "updated": "2026-12-23",
+      "votes": 0,
+      "comments": 1,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 2092,
+      "title": "[Hosted] Google Meet bot gets HTTP 403 on ResolveMeetingSpace as a signed-out guest, even for Open rooms",
+      "state": "closed",
+      "updated": "2026-12-23",
+      "votes": 0,
+      "comments": 1,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 1744,
+      "title": "Groq whisper-large-v3-turbo rejects transcription requests: \"unknown param timestamp_granularities\" (HTTP 400)",
+      "state": "closed",
+      "updated": "2026-12-23",
+      "votes": 0,
+      "comments": 1,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 333,
+      "title": "Feature Request: Integrate External AI Agent Integration Inside Meetings via Agent URL(public deployed)",
+      "state": "closed",
+      "updated": "2026-12-23",
+      "votes": 0,
+      "comments": 7,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 1384,
+      "title": "runtime kernel: destroy() raises on 409 \"removal of container … is already in progress\" — reclaim races any concurrent remover",
+      "state": "closed",
+      "updated": "2026-12-23",
+      "votes": 0,
+      "comments": 1,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 1667,
+      "title": "Request: No way to send a provider-required HTTP header to a custom model endpoint",
+      "state": "closed",
+      "updated": "2026-12-23",
+      "votes": 0,
+      "comments": 2,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 1666,
+      "title": "Bug: Custom gateways fail with \"empty or malformed response (HTTP 200)\" and 401 retry loops",
+      "state": "closed",
+      "updated": "2026-12-23",
+      "votes": 0,
+      "comments": 3,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 982,
+      "title": "Models from lmstudio and openrouter not working in the chart and summary",
+      "state": "closed",
+      "updated": "2026-12-23",
+      "votes": 0,
+      "comments": 3,
+      "reason": "not_planned"
+    },
+    {
+      "repo": "Vexa-ai/vexa",
+      "number": 2052,
+      "title": "Settings issue - v0.13.4-rc.2",
+      "state": "closed",
+      "updated": "2026-12-23",
+      "votes": 0,
+      "comments": 1,
+      "reason": "not_planned"
+    }
+  ],
+  "totals": {
+    "open": 501,
+    "closed": 1802
+  },
+  "warnings": []
+}
