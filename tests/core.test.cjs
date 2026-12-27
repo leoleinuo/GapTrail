@@ -105,3 +105,23 @@ test('README example is backed by the checked-in sample', () => {
   );
   assert.equal(new Set(snapshot.issues.map((i) => i.repo + '#' + i.number)).size, snapshot.issues.length);
 });
+test('the 90-day example retains one open request and both briefs link to the original issues', () => {
+  const { readFileSync } = require('node:fs');
+  const { join } = require('node:path');
+  const sample = byAge(snapshot.issues, snapshot.date, 90);
+  assert.equal(sample.length, 53);
+  const topic = (rows) => rank(rows, snapshot.query).find((g) => g.id === 'auto');
+  const [first, ...others] = topic(sample).open;
+  assert.equal(others.length, 0);
+  assert.equal(first.repo, 'silverstein/minutes');
+  assert.equal(first.number, 867);
+
+  const all = topic(snapshot.issues);
+  for (const suffix of ['', '.zh-CN']) {
+    const path = join(__dirname, '..', 'examples', 'automatic-recording' + suffix + '.md');
+    const brief = readFileSync(path, 'utf8');
+    for (const item of [...all.open, ...all.closed]) {
+      assert.ok(brief.includes('https://github.com/' + item.repo + '/issues/' + item.number));
+    }
+  }
+});

@@ -1,78 +1,72 @@
-<p align="center"><img src=".github/media/mark.svg" width="72" alt=""></p>
-<h1 align="center">GapTrail</h1>
-<p align="center"><strong>有了产品想法，先看看同类项目的用户还在为什么发愁。</strong><br>
-对比多个 GitHub 仓库的公开反馈，核对已经关闭的讨论，把下一步值得验证的问题整理成简报。</p>
 <p align="center">
-  <a href=".github/media/walkthrough-zh.gif"><strong>查看演示</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html">下载单文件版</a> &nbsp; · &nbsp;
-  <a href="README.md">English</a>
+  <img src=".github/media/cover-zh.webp" width="100%" alt="GapTrail — 从 GitHub Issue 发现产品需求">
 </p>
 
-[![GapTrail 比较 5 个 AI 会议转写项目中的反馈，并列出相关的已关闭记录](.github/media/research-zh.png)](.github/media/walkthrough-zh.gif)
+<p align="center">
+  <strong>同类产品的用户，反复在提哪些需求？</strong><br>
+  输入一个产品想法，或指定最多 5 个公开仓库。用 GapTrail 对照未关闭的需求和已关闭的讨论，导出一份带原帖链接的 Markdown 调研简报。
+</p>
 
-## 用 30 秒看懂一次判断
+<p align="center">
+  <a href="https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html"><img src=".github/media/get-zh.png" width="131" alt="下载 GapTrail"></a>&nbsp;
+  <a href="examples/automatic-recording.zh-CN.md"><img src=".github/media/sample-zh.png" width="137" alt="查看简报示例"></a>
+</p>
 
-假设你想做一款会议助手。好几个项目都有人要求“自动录制”，这个功能值得做吗？
+<p align="center">
+  <a href="README.md"><strong>English</strong></a> &nbsp;·&nbsp;
+  <a href="#快速开始">快速开始</a> &nbsp;·&nbsp;
+  <a href="docs/guide.zh-CN.md">使用指南</a> &nbsp;·&nbsp;
+  <a href="https://github.com/leoleinuo/GapTrail/releases">版本记录</a>
+</p>
 
-打开下载的网页，选择**自动录制与停止**。随附快照里，两个项目共有四条未关闭的反馈。仔细看，它们分别在问不同的问题。
+## 调研示例 · 会议助手值得做自动录制吗？
 
-| 原始讨论 | 值得核实的细节 |
+以「AI 会议转写」为例，GapTrail 在 [5 个项目的 139 条样本](web/sample.json)中找到了 **4 条未关闭的自动录制需求**。截至 2026 年 12 月 25 日，只有 **1 条**在最近 90 天内更新过。
+
+[![GapTrail 操作演示。先比较跨项目需求，再看已关闭的讨论，最后按最近 90 天筛选。](.github/media/tour-zh.gif)](examples/automatic-recording.zh-CN.md)
+
+| 证据 | 原帖里有哪些细节 |
 | --- | --- |
-| [Meetily #449](https://github.com/Zackriya-Solutions/meetily/issues/449) | 日历能不能触发录制开始和结束？ |
-| [Meetily #218](https://github.com/Zackriya-Solutions/meetily/issues/218) | 应用能不能识别会议已经开始？ |
-| [Meetily #531](https://github.com/Zackriya-Solutions/meetily/issues/531) | 如果大家都离开了，能不能自动停止？ |
-| [Minutes #867](https://github.com/silverstein/minutes/issues/867) | 用户能否自行决定是否为 Teams 通话开启检测？ |
-| [Yogurt #147](https://github.com/FrigadeHQ/yogurt/issues/147) | 相关开关已标记为完成。值得先试试它在哪些情况下会漏报。 |
+| **4 条未关闭** | 用户分别想要[日历触发](https://github.com/Zackriya-Solutions/meetily/issues/449)、[识别会议](https://github.com/Zackriya-Solutions/meetily/issues/218)、[自动停止](https://github.com/Zackriya-Solutions/meetily/issues/531)和[按个人设置录制通话](https://github.com/silverstein/minutes/issues/867)。 |
+| **1 条已关闭** | [Yogurt #147](https://github.com/FrigadeHQ/yogurt/issues/147) 标记为已完成。值得先试试它的会议检测开关。 |
+| **1 条近期更新** | 筛选后仍未关闭的 [Minutes #867](https://github.com/silverstein/minutes/issues/867) 明确提到了 Microsoft Teams。 |
 
-![从相似需求找到已关闭的讨论，并复制验证简报](.github/media/walkthrough-zh.gif)
+**第一步只做一个小实验。** 检测到 Teams 通话时弹窗请用户确认，暂不录音。分别播放 5 段通话和 5 段普通音频，记录漏报和误报次数，再决定要不要开发录制功能。
 
-**第一步可以只做一个实验。**只在识别到通话时提示用户确认，不实际录音。分别播放五次会议和五次普通音频，看看会误报和漏报几次。
+[阅读软件实际生成的简报](examples/automatic-recording.zh-CN.md) · [查看完整界面](.github/media/research-zh.png)
 
-原始线索来自[内置数据快照](web/sample.json)，原帖状态可能变化。实验是供你选择的验证方法。
+## 快速开始
 
-## 查自己的点子
+1. **[下载 GapTrail.html](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html)**，双击用浏览器打开。内置示例可以离线查看，无需安装、登录或配置 API 密钥。
+2. **查自己的点子。** 输入“我想做一个录屏工具”，或选择**指定仓库**。确认检索词后点击**开始侦察**。实时查询需要联网。
+3. **核对证据。** 选择一个主题，打开原帖。取消勾选反馈最多的项目，或缩短时间范围，看看哪些需求仍然存在。
+4. **分享结果。** 用**复制简报**分享单个主题，或用**导出报告**保存当前筛选范围内的全部主题。
 
-1. 下载 [GapTrail.html](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html)，双击即可在浏览器打开。示例可以离线使用。
-2. 输入“我想做一个录屏工具”。检查下方的**检索词**，可以改为更准确的英文短语，也可以指定最多五个公开仓库。
-3. 点击**开始侦察**。取消勾选反馈最多的仓库，或者只看近 90 天更新的样本，观察结论是否还成立。
-4. 打开原帖读上下文。**复制简报**可以把一个方向交给同事或 AI 继续分析，**导出报告**会把当前选中的仓库和时间范围保存为 Markdown 文件。
-
-无需安装程序、注册账号或配置模型密钥。工具栏可切换中英文。
-
-## 怎么排出优先级
-
-| 环节 | 规则 |
-| --- | --- |
-| 查找项目 | 在未归档、非派生的公开仓库中按星标数取前五个，也可以自己指定。 |
-| 选取样本 | 跨仓库合并查询，取获赞较多的未关闭和已关闭 Issue 各至多 60 条，再补充最近更新的已关闭记录至多 20 条。排除 PR，按链接去重。 |
-| 归类 | 用[可检查的规则](web/core.js)匹配标题，同一条可命中多个主题。未分类标题里跨仓库重复出现的英文词放在后面。 |
-| 排序 | 已知主题先比未关闭反馈覆盖的仓库数，再比反馈条数，最后看点赞。仓库星标数不参与这一步。 |
-| 核对 | 单独展示相关的已关闭记录，区分已完成、重复和无计划等状态。实际交付情况要看原帖和现有产品。 |
-
-**判断边界**　大仓库容易占据多数样本。时间筛选只在已有样本上按快照日期回看。标题可能误判，关闭也不等于解决，不能用这些结果推断市场规模和付费意愿。实验建议来自模板。当前版本不读取评论正文，也不调用大模型。
-
-## Python 命令行
-
-使用 Python 3.10 及以上版本，无需安装额外库。
+<details>
+<summary><strong>命令行运行</strong> · Python 3.10 及以上 · 仅使用标准库</summary>
 
 ```bash
 git clone https://github.com/leoleinuo/GapTrail.git
 cd GapTrail
 python scout.py "screen recorder"
-python scout.py --repos wulkano/Kap lihaoyun6/QuickRecorder -o comparison.html
 ```
 
-第一条查询把带时间戳的网页保存到 `reports/`，第二条把指定仓库的对比保存为 `comparison.html`。加上 `--json snapshot.json` 可以保留精简数据。
+在 `reports/` 目录打开带时间戳的 HTML 文件。也可以指定项目对比，同时保存样本数据。
 
-## 隐私与访问限制
+```bash
+python scout.py --repos wulkano/Kap lihaoyun6/QuickRecorder -o comparison.html --json sample.json
+```
 
-- 实查时会将检索词或指定仓库名直接发往 [GitHub API](https://docs.github.com/en/rest/search/search)。生僻词可能原样发出，发送前请检查，不要输入机密。
-- 最近五次成功检索仅保存在浏览器本地，可在**历史记录**中清空。没有应用后端和统计埋点。
-- 一次常规查询使用四次 API 请求。遇到限流请稍后重试。命令行支持通过 `GAPTRAIL_TOKEN` 环境变量提供只读令牌，请勿将令牌提交到仓库。
-- Issue 标题来自外部用户。将简报交给 AI 时，请将标题当作引用资料处理。
+[命令行参数和常见问题](docs/guide.zh-CN.md#命令行)
 
-## 参与改进
+</details>
 
-如果发现某条反馈被分错了，欢迎提供一条应该命中的标题和一条相似但不该命中的标题。构建和测试方法见[贡献指南](CONTRIBUTING.md)。
+## 如何解读结果
 
-代码采用 [MIT 许可证](LICENSE)。示例中的公开 GitHub 元数据归各自作者所有。GapTrail 是独立项目。
+- **排序依据。** 先看有多少个仓库出现同类未关闭反馈，再看条数和点赞。详见[取样和排序规则](docs/guide.zh-CN.md#取样与排序)。
+- **判断边界。** 大仓库可能占据多数样本，标题可能含糊，旧帖也可能已经过时。软件按标题规则分组，用模板提出实验建议。维护者可能因重复或无计划而关帖，做决定前请核实原文。
+- **数据去向。** 实查时，检索词或指定仓库名直接发往 GitHub。最近 5 次成功结果保存在浏览器本地。GapTrail 没有应用后端或统计埋点，也不调用大模型。详见[数据处理说明](docs/guide.zh-CN.md#数据处理)。
+
+---
+
+[参与贡献](CONTRIBUTING.md) &nbsp;·&nbsp; [反馈问题](https://github.com/leoleinuo/GapTrail/issues/new) &nbsp;·&nbsp; [MIT 许可证](LICENSE) &nbsp;·&nbsp; [English](README.md)

@@ -1,87 +1,72 @@
 <p align="center">
-  <img src=".github/media/mark.svg" width="72" alt="">
-</p>
-<h1 align="center">GapTrail</h1>
-<p align="center"><strong>Find what users still need before you build.</strong><br>
-Compare open requests with closed issues across GitHub projects. Follow every finding back to its source.</p>
-
-<p align="center">
-  <a href=".github/media/walkthrough.gif"><strong>Watch the demo</strong></a> &nbsp; · &nbsp;
-  <a href="https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html">Download the HTML app</a> &nbsp; · &nbsp;
-  <a href="README.zh-CN.md">简体中文</a>
+  <img src=".github/media/cover.webp" width="100%" alt="GapTrail — Product research with GitHub Issues">
 </p>
 
 <p align="center">
-  <a href="https://github.com/leoleinuo/GapTrail/releases"><img src="https://img.shields.io/github/v/release/leoleinuo/GapTrail?color=f28b44&amp;label=release" alt="Latest release"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-457e73" alt="MIT license"></a>
-  <img src="https://img.shields.io/badge/runtime_dependencies-0-555d6b" alt="No runtime dependencies">
+  <strong>Find recurring requests across GitHub projects.</strong><br>
+  Enter an idea or choose up to five public repositories. GapTrail compares open requests with related closed issues and turns the results into a Markdown brief with source links.
 </p>
 
-[![GapTrail showing recurring requests for local models and related closed issues across five meeting transcription projects](.github/media/research.png)](.github/media/walkthrough.gif)
+<p align="center">
+  <a href="https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html"><img src=".github/media/get.png" width="151" alt="Download GapTrail"></a>&nbsp;
+  <a href="examples/automatic-recording.md"><img src=".github/media/sample.png" width="144" alt="Sample brief"></a>
+</p>
 
-## See the difference in 30 seconds
+<p align="center">
+  <a href="README.zh-CN.md"><strong>简体中文</strong></a> &nbsp;·&nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
+  <a href="docs/guide.md">Guide</a> &nbsp;·&nbsp;
+  <a href="https://github.com/leoleinuo/GapTrail/releases">Releases</a>
+</p>
 
-Imagine building a meeting assistant. People have asked for **automatic recording**. Is that a reason to build another recorder?
+## Example · Should a meeting app record automatically?
 
-Open the downloaded file and select **Automatic recording → Closed issues**. The bundled snapshot has four open matches in two repositories. They describe different moments in a call.
+In a [sample of 139 issues from five meeting apps](web/sample.json), **four open requests** mentioned automatic recording. Only **one** had been updated in the 90 days ending December 25, 2026.
 
-| Source | What to check |
+[![GapTrail walkthrough. Compare open requests, inspect a related closure and apply the 90-day filter.](.github/media/tour.gif)](examples/automatic-recording.md)
+
+| Evidence | What the issues say |
 | --- | --- |
-| [Meetily #449](https://github.com/Zackriya-Solutions/meetily/issues/449) | Can a calendar event start and stop recording? |
-| [Meetily #218](https://github.com/Zackriya-Solutions/meetily/issues/218) | Can the app detect a meeting? |
-| [Meetily #531](https://github.com/Zackriya-Solutions/meetily/issues/531) | What happens if everyone leaves? |
-| [Minutes #867](https://github.com/silverstein/minutes/issues/867) | Can users opt into detection for Teams calls? |
-| [Yogurt #147](https://github.com/FrigadeHQ/yogurt/issues/147) | A related detection toggle was marked **completed**. Try it before assuming the feature is missing. |
+| **4 open** | Users asked for [calendar triggers](https://github.com/Zackriya-Solutions/meetily/issues/449), [meeting detection](https://github.com/Zackriya-Solutions/meetily/issues/218), [automatic stop](https://github.com/Zackriya-Solutions/meetily/issues/531) and [opt-in recording](https://github.com/silverstein/minutes/issues/867). |
+| **1 closed** | [Yogurt #147](https://github.com/FrigadeHQ/yogurt/issues/147) was marked completed. Check how its meeting detection toggle works. |
+| **1 recent** | The remaining open request, [Minutes #867](https://github.com/silverstein/minutes/issues/867), specifically mentions Microsoft Teams. |
 
-![Four steps from a repeated request to an experiment with sources](.github/media/walkthrough.gif)
+**What to test first** — Can the app detect a Teams call without interrupting ordinary audio? Try five calls and five unrelated clips. Count missed calls and false prompts before building a recorder.
 
-**What would you test first?** Show a confirmation prompt on a detected call. Run five calls and five unrelated audio clips. Count false prompts and missed calls before investing in a recording engine.
+[Read the original brief](examples/automatic-recording.md) · [See the full interface](.github/media/research.png)
 
-These are public issue titles from the [included snapshot](web/sample.json). The experiment is a suggestion. The linked discussions may have changed.
+## Quick start
 
-## Run your own search
+1. **[Download GapTrail.html](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html)** and open it in your browser. The example runs offline. No installation, sign-in or API key required.
+2. **Try your own idea.** Enter `screen recorder` or use **Choose repos**. Review **Keywords**, then select **Scan GitHub**. Live searches need internet access.
+3. **Check the evidence.** Select a topic and open the linked issues. Exclude a large repository or change the date range to see which requests still appear.
+4. **Share the results.** Use **Copy brief** for one topic or **Export report** for all topics in the current view.
 
-1. Open [GapTrail.html](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html) in a modern browser. The included example works offline.
-2. Enter an idea like `a screen recorder`. Check **Keywords** before scanning, or choose up to five public repositories yourself.
-3. Select **Scan GitHub**. Toggle off a dominant project or change the date filter to see whether a topic still surfaces.
-4. Read the source threads. **Copy brief** gives you a focused experiment with links. **Export report** saves a Markdown file covering the current repository and date selection.
-
-No install, account or model key required. Switch between English and 简体中文 in the toolbar.
-
-## How it ranks evidence
-
-| Step | Rule |
-| --- | --- |
-| Discover | Search GitHub for public, non-fork, non-archived repositories. Take up to five by stars or use your own list. |
-| Sample | Pool up to 60 open and 60 closed issues by 👍 reactions, plus 20 recently updated closed issues. Exclude pull requests and deduplicate. |
-| Group | [Readable rules](web/core.js) match titles. A title can match several topics. Shared terms from unmatched titles appear after named topics. |
-| Rank | Sort named topics by distinct repositories with open matches, then open issue count, then thumbs-up reactions. Stars never enter this ranking. |
-| Check | Show related closed threads and their closure reasons separately. Click through to see what actually shipped. |
-
-**Read the limits.** This is a sample. One large repository may dominate. The date filter narrows the sample by last update relative to the snapshot date. Titles can be ambiguous, closure can mean duplicate or declined, and reactions cannot establish market size or willingness to pay. Suggested experiments use templates. GapTrail does not read comment bodies or call an LLM.
-
-## Optional Python CLI
-
-Clone the repository and run with Python 3.10+ using only the standard library.
+<details>
+<summary><strong>Run from the command line</strong> · Python 3.10+ · standard library only</summary>
 
 ```bash
 git clone https://github.com/leoleinuo/GapTrail.git
 cd GapTrail
 python scout.py "screen recorder"
-python scout.py --repos wulkano/Kap lihaoyun6/QuickRecorder -o comparison.html
 ```
 
-Open the generated HTML file. The first command writes a timestamped page to `reports/`. Add `--json snapshot.json` to keep the compact dataset. Run `python scout.py --help` for options.
+Open the timestamped HTML file in `reports/`. This command compares two specific projects and saves the underlying sample.
 
-## Privacy and rate limits
+```bash
+python scout.py --repos wulkano/Kap lihaoyun6/QuickRecorder -o comparison.html --json sample.json
+```
 
-- Live scans send the displayed search terms or selected repository names to the [GitHub REST API](https://docs.github.com/en/rest/search/search). Review terms first. Unknown phrases may be sent verbatim.
-- The app keeps up to five successful scans in local browser storage. Clear them in **History**. No application server or analytics. Prefer the downloaded build for local use.
-- A typical search uses four API requests. If GitHub rate-limits a scan, wait before retrying. The CLI optionally accepts a public-read token via `GAPTRAIL_TOKEN`. Keep it out of source control.
-- Treat issue text as untrusted content when pasting a brief into an AI tool.
+[CLI options and troubleshooting](docs/guide.md#command-line)
 
-## Contribute
+</details>
 
-A useful first patch is a title that should match a topic and a similar one that should not. See [CONTRIBUTING.md](CONTRIBUTING.md) for the build, tests, and where to add examples.
+## How to read the results
 
-[MIT](LICENSE) covers the code. Public GitHub metadata in the example belongs to its respective authors. GapTrail is independent of GitHub.
+- **Ranking** prioritizes topics with open matches in more repositories. Issue counts and upvotes break ties. [See the sampling rules](docs/guide.md#sampling-and-ranking).
+- **Limitations** include stale reports, ambiguous titles and uneven coverage. The app uses title rules and experiment templates. A closed issue can be a duplicate or a declined request. Read the thread before drawing conclusions.
+- **Privacy.** Live scans send the displayed terms or repository names directly to GitHub. The last five successful scans stay in browser storage. No GapTrail backend, analytics or LLM calls. [Data handling](docs/guide.md#data-handling).
+
+---
+
+[Contribute](CONTRIBUTING.md) &nbsp;·&nbsp; [Report a problem](https://github.com/leoleinuo/GapTrail/issues/new) &nbsp;·&nbsp; [MIT license](LICENSE) &nbsp;·&nbsp; [中文文档](README.zh-CN.md)
