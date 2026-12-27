@@ -23,7 +23,9 @@
 
 In a [sample of 139 issues from five meeting apps](web/sample.json), **four open requests** mentioned automatic recording. Only **one** had been updated in the 90 days ending December 25, 2026.
 
-[![GapTrail walkthrough. Compare open requests, inspect a related closure and apply the 90-day filter.](.github/media/tour.gif)](examples/automatic-recording.md)
+![GapTrail shows four open requests for automatic recording and one related issue marked completed.](.github/media/evidence.webp)
+
+<p align="center"><a href=".github/media/tour.gif?raw=true">Watch the demo</a> &nbsp;·&nbsp; <a href="examples/automatic-recording.md">Read the brief</a> &nbsp;·&nbsp; <a href=".github/media/research.png">Full screenshot</a></p>
 
 | Evidence | What the issues say |
 | --- | --- |
@@ -32,8 +34,6 @@ In a [sample of 139 issues from five meeting apps](web/sample.json), **four open
 | **1 recent** | The remaining open request, [Minutes #867](https://github.com/silverstein/minutes/issues/867), specifically mentions Microsoft Teams. |
 
 **What to test first** — Can the app detect a Teams call without interrupting ordinary audio? Try five calls and five unrelated clips. Count missed calls and false prompts before building a recorder.
-
-[Read the original brief](examples/automatic-recording.md) · [See the full interface](.github/media/research.png)
 
 ## Quick start
 

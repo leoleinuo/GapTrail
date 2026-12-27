@@ -23,7 +23,9 @@
 
 以「AI 会议转写」为例，GapTrail 在 [5 个项目的 139 条样本](web/sample.json)中找到了 **4 条未关闭的自动录制需求**。截至 2026 年 12 月 25 日，只有 **1 条**在最近 90 天内更新过。
 
-[![GapTrail 操作演示。先比较跨项目需求，再看已关闭的讨论，最后按最近 90 天筛选。](.github/media/tour-zh.gif)](examples/automatic-recording.zh-CN.md)
+![GapTrail 显示 4 条未关闭的自动录制需求，以及 1 条标记为已完成的相关讨论。](.github/media/evidence-zh.webp)
+
+<p align="center"><a href=".github/media/tour-zh.gif?raw=true">观看操作演示</a> &nbsp;·&nbsp; <a href="examples/automatic-recording.zh-CN.md">阅读调研简报</a> &nbsp;·&nbsp; <a href=".github/media/research-zh.png">查看完整界面</a></p>
 
 | 证据 | 原帖里有哪些细节 |
 | --- | --- |
@@ -32,8 +34,6 @@
 | **1 条近期更新** | 筛选后仍未关闭的 [Minutes #867](https://github.com/silverstein/minutes/issues/867) 明确提到了 Microsoft Teams。 |
 
 **第一步只做一个小实验。** 检测到 Teams 通话时弹窗请用户确认，暂不录音。分别播放 5 段通话和 5 段普通音频，记录漏报和误报次数，再决定要不要开发录制功能。
-
-[阅读软件实际生成的简报](examples/automatic-recording.zh-CN.md) · [查看完整界面](.github/media/research-zh.png)
 
 ## 快速开始
 
