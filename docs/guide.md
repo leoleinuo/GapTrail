@@ -1,8 +1,10 @@
-# GapTrail user guide
+# GapTrail research guide
 
-[Project overview](../README.md) · [简体中文](guide.zh-CN.md) · [Download the app](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html)
+[Project overview](../README.md) · [Studio manual](studio.md) · [简体中文](guide.zh-CN.md) · [Download research only](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html)
 
 GapTrail helps product managers, maintainers and developers compare requests across open-source projects. You can explore the bundled example without a connection. To research another idea, use the browser app or the Python CLI.
+
+To start development, open **Research** from the [Studio](studio.md) sidebar, select a topic and click **Start project**. The new project includes the research brief and original issue links for review.
 
 ## Reproduce the meeting example
 

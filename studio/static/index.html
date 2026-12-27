@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="studio-key" content="@@key@@" />
+    <title>GapTrail Studio</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="app"></div>
+    <dialog id="modal" aria-labelledby="modalHead">
+      <div class="line">
+        <h2 id="modalHead"></h2>
+        <button type="button" id="dismiss" aria-label="Close">×</button>
+      </div>
+      <div id="inside"></div>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <div id="busy" hidden>
+      <div class="spinner"></div>
+      <strong id="progress"></strong>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>

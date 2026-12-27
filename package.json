@@ -1,0 +1,18 @@
+{
+  "name": "gaptrail-studio",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Local product delivery workspace and real browser acceptance runner",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "playwright-core": "1.66.1"
+  },
+  "scripts": {
+    "test": "python tools/check.py",
+    "test:studio": "node tests/studio.e2e.cjs",
+    "start": "python studio.py"
+  }
+}

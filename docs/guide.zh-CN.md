@@ -1,8 +1,10 @@
-# GapTrail 使用指南
+# GapTrail 创意侦察指南
 
-[项目介绍](../README.zh-CN.md) · [English](guide.md) · [下载软件](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html)
+[项目介绍](../README.zh-CN.md) · [研发工作台手册](studio.zh-CN.md) · [English](guide.md) · [下载独立调研版](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html)
 
 产品经理、开源维护者和独立开发者可以用 GapTrail 对比多个项目的用户需求。内置示例可以离线查看。研究新点子时，可用浏览器或 Python 命令行访问 GitHub。
+
+需要继续开发时，从 [Studio](studio.zh-CN.md) 侧栏打开**创意侦察**，选择主题并点击**带入研发工作台**。新项目会附上调研简报和原帖，供编写需求时核实。
 
 ## 复现会议录制示例
 

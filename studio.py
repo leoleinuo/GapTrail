@@ -1,0 +1,214 @@
+"""Launch GapTrail Studio on loopback. Project data defaults to .gaptrail beside this file."""
+
+import argparse
+import json
+import os
+import re
+import secrets
+import traceback
+import webbrowser
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+from threading import BoundedSemaphore, Timer
+
+from studio import assist
+from studio import engine as e
+from studio.store import Conflict, Store, dump, package
+
+ROOT = Path(__file__).resolve().parent
+STATIC = ROOT / "studio/static"
+
+
+def research():
+    html = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+    anchor = "    $('copy').onclick = () => copy(report(g ? [g] : [], true));"
+    bridge = """
+    const create=document.createElement('button');
+    create.className='primary';
+    create.textContent=t('带入研发工作台 →','Start project →');
+    create.onclick=()=>{
+      sessionStorage.setItem('gaptrail-research',JSON.stringify({
+        idea:queryLabel()+(g?' / '+title(g):''),
+        brief:report(g?[g]:[],true).slice(0,60000)
+      }));
+      location.assign('/#new');
+    };
+    $('copy').insertAdjacentElement('afterend',create);"""
+    if anchor not in html:
+        raise RuntimeError("Missing research integration point")
+    return html.replace(anchor, anchor + bridge).replace(
+        "<nav>",
+        '<nav><a href="/" class="secondary" style="padding:9px;border-radius:8px">← Studio</a>',
+        1,
+    )
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "GapTrailStudio/0.2"
+
+    def reply(self, content, mime="application/json; charset=utf-8", code=200, file=""):
+        if isinstance(content, (list, dict)):
+            content = dump(content)
+        if isinstance(content, str):
+            content = content.encode()
+        self.send_response(code)
+        self.send_header("Content-Type", mime)
+        self.send_header("Content-Length", str(len(content)))
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Referrer-Policy", "no-referrer")
+        if self.path != "/research":
+            self.send_header(
+                "Content-Security-Policy",
+                "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; "
+                "script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; "
+                "frame-src 'self' about:; img-src 'self' data:; form-action 'none'; object-src 'none'",
+            )
+        if file:
+            self.send_header(
+                "Content-Disposition", 'attachment; filename="' + file + '"'
+            )
+        self.end_headers()
+        self.wfile.write(content)
+
+    def handle_request(self, post=False):
+        try:
+            self.dispatch(post)
+        except Conflict:
+            self.reply({"error": "conflict"}, code=409)
+        except e.Invalid as ex:
+            self.reply({"error": str(ex)}, code=422)
+        except KeyError:
+            self.reply({"error": "missing"}, code=404)
+        except (ValueError, TypeError, UnicodeError):
+            self.reply({"error": "invalid"}, code=400)
+        except (BrokenPipeError, ConnectionResetError):
+            pass
+        except Exception:  # noqa: BLE001 - return a generic error at the HTTP boundary
+            traceback.print_exc()
+            self.reply({"error": "internal"}, code=500)
+
+    def dispatch(self, post):
+        host = "127.0.0.1:" + str(self.server.server_port)
+        if self.headers.get("Host") != host:
+            return self.reply({"error": "host"}, code=403)
+        path = self.path
+        if not post:
+            if path == "/":
+                html = (STATIC / "index.html").read_text(encoding="utf-8")
+                return self.reply(
+                    html.replace("@@key@@", self.server.key), "text/html; charset=utf-8"
+                )
+            if path == "/research":
+                return self.reply(research(), "text/html; charset=utf-8")
+            if path in ("/app.js", "/style.css"):
+                return self.reply(
+                    (STATIC / path[1:]).read_bytes(),
+                    "text/javascript; charset=utf-8"
+                    if path.endswith("js")
+                    else "text/css; charset=utf-8",
+                )
+            if path == "/favicon.ico":
+                return self.reply(b"", "image/x-icon", 204)
+        if not secrets.compare_digest(
+            self.headers.get("X-Studio-Key", ""), self.server.key
+        ):
+            return self.reply({"error": "key"}, code=403)
+        store = self.server.store
+        parts = path.split("/")
+        if post:
+            if (
+                self.headers.get("Origin") != "http://" + host
+                or self.headers.get_content_type() != "application/json"
+            ):
+                return self.reply({"error": "origin"}, code=403)
+            length = int(self.headers.get("Content-Length", "0"))
+            e.require(0 < length <= 2500000, "size")
+            req = json.loads(self.rfile.read(length), parse_constant=lambda _: None)
+            e.require(isinstance(req, dict), "invalid")
+            if path == "/api/projects":
+                return self.reply(store.new(req))
+            if path == "/api/method":
+                return self.reply(store.configure(req))
+            if path == "/api/updates":
+                return self.reply(store.updates(automatic=req.get("automatic") is True))
+            if re.fullmatch(r"/api/p/[a-f0-9]{16}", path):
+                data = req.get("data", {})
+                e.require(isinstance(data, dict), "invalid")
+                action = req.get("action")
+                if action == "suggest":
+                    p = store.get(parts[3])
+                    if p["revision"] != req.get("revision"):
+                        raise Conflict()
+                    return self.reply(
+                        assist.proposal(p, data.get("model"), data.get("hint", ""))
+                    )
+                if action == "test":
+                    if not self.server.slot.acquire(blocking=False):
+                        raise e.Invalid("busy")
+                    try:
+                        result = store.change(
+                            parts[3], req.get("revision"), action, data
+                        )
+                    finally:
+                        self.server.slot.release()
+                else:
+                    result = store.change(parts[3], req.get("revision"), action, data)
+                return self.reply(result)
+        elif path == "/api/models":
+            return self.reply({"models": assist.models()})
+        elif path == "/api/overview":
+            return self.reply(store.overview())
+        elif re.fullmatch(
+            r"/api/p/[a-f0-9]{16}(/(package|release/[0-9.]+|source/[0-9]+))?", path
+        ):
+            pid = parts[3]
+            if len(parts) == 4:
+                return self.reply(store.get(pid))
+            if parts[4] == "source":
+                return self.reply({"source": store.source(pid, int(parts[5]))})
+            tag = parts[5] if len(parts) == 6 else ""
+            p = store.get(pid, tag)
+            return self.reply(
+                package(p, bool(tag)),
+                "application/zip",
+                file=f"GapTrail-{pid[:6]}-{tag or 'workspace'}.zip",
+            )
+        return self.reply({"error": "missing"}, code=404)
+
+    def do_POST(self):
+        self.handle_request(True)
+
+    def do_GET(self):
+        self.handle_request(False)
+
+
+def serve(folder, port=0):
+    server = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    server.key = secrets.token_urlsafe(32)
+    server.slot = BoundedSemaphore(1)
+    server.store = Store(folder)
+    return server
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--data",
+        type=Path,
+        default=Path(os.getenv("GAPTRAIL_HOME", str(ROOT / ".gaptrail"))),
+    )
+    parser.add_argument("--port", type=int, default=0)
+    parser.add_argument("--no-open", action="store_true")
+    args = parser.parse_args()
+    with serve(args.data, args.port) as server:
+        home = f"http://127.0.0.1:{server.server_port}/"
+        print("GapTrail Studio", home, flush=True)
+        print("Local database", server.store.path, flush=True)
+        if not args.no_open:
+            Timer(0.4, lambda: webbrowser.open(home)).start()
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
