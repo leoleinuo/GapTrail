@@ -1,10 +1,10 @@
 <p align="center">
-  <img src=".github/media/studio-cover.webp" width="100%" alt="GapTrail Studio — From user needs to tested web apps">
+  <img src=".github/media/studio-cover.webp" width="100%" alt="GapTrail Studio — One request. A file you can verify.">
 </p>
 
 <p align="center">
-  <strong>Build a single-page web app and show exactly what passed.</strong><br>
-  Turn a GitHub issue or your own idea into acceptance criteria. Test real interactions in a browser, review the working app and ship a ZIP with the source and test history.
+  <strong>Describe the result. Get a working file and the checks behind it.</strong><br>
+  GapTrail uses your own AI setup to build a single-page app, Markdown document or CSV. It plans, builds, checks and repairs the result before unlocking the download.
 </p>
 
 <p align="center">
@@ -22,18 +22,18 @@
   <a href="https://github.com/leoleinuo/GapTrail/releases">Releases</a>
 </p>
 
-![Start with a working feedback inbox, delivery estimator or custom HTML. All eight delivery stages are visible on the right.](.github/media/studio-new.webp)
+![GapTrail Studio with one request for a project quote calculator and an eight-stage delivery workflow.](.github/media/studio-automatic.webp)
 
 ## Quick start
 
-**[Windows x64 portable](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio-Windows-x64.zip)** includes Python, Node.js and Playwright Core. All you need is Edge or Chrome. For macOS, Linux or an existing Python 3.10+ and Node.js 20+ setup, choose the **[standard ZIP](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip)** and use Edge or Chrome. Both examples work offline without an account or model.
+1. **Download and extract** the [Windows x64 portable ZIP](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio-Windows-x64.zip) or [standard ZIP](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip). Windows portable includes Python, Node.js and Playwright Core. Standard requires Python 3.10+ and Node.js 20+. Install Edge or Chrome for browser checks.
+2. **Use your own model.** Prepare a local chat model in Ollama or start the LM Studio server. Studio can also call an installed Claude Code CLI with your confirmation. [Model setup and privacy](docs/studio.md#model-setup)
+3. **Launch** `start-studio.cmd` on Windows or `python3 studio.py` on macOS and Linux. Keep the terminal open. In **AI delivery**, enter a request and click **Start building**.
+4. **Preview and download** the finished file. Open **Process and verification** to inspect results. Request a change in the same workspace to make another version.
 
-Upgrading from 0.2.0? Stop Studio and copy the old `.gaptrail/` folder into the new version's folder. [Upgrade and rollback](CHANGELOG.md)
+> **Try it** · Build a mobile-friendly project quote calculator. Multiply hours by the hourly rate, then apply a percentage discount. Reject blank and negative inputs. Ten hours at 50 with a 10% discount should give 450.00.
 
-1. Extract the whole ZIP. On Windows, double-click `start-studio.cmd`. On macOS or Linux, run `python3 studio.py` inside the extracted folder.
-2. Choose **Delivery estimator**. Review the three requirements, set an owner, check the budget and approve the design. The example includes editable code and browser steps.
-3. Check the implementation tasks, add a build note and submit. Run the tests, then try the app yourself. Enter **20 hours** and **6 hours per day**. Expect **4 working days**.
-4. Accept the build, describe when to roll it back and create a local release. The product ZIP contains a runnable `index.html`. Inspect the rest of the archive before sharing internal notes or screenshots.
+No model available? Choose **Guided workflow → Delivery estimator** to explore browser testing, review and release with an editable example. [Guided walkthrough](docs/studio.md#reproduce-a-repair) · [Upgrade and rollback](CHANGELOG.md)
 
 <details>
 <summary><strong>Run from source</strong></summary>
@@ -45,48 +45,59 @@ npm ci --ignore-scripts
 python studio.py
 ```
 
-Use `python3` if needed. Keep the terminal open. Stop with Ctrl+C and back up `.gaptrail/` before changing installations. [Setup and troubleshooting](docs/studio.md)
+Use `python3` if needed. Stop with Ctrl+C and back up `.gaptrail/` before upgrading. [Troubleshooting](docs/studio.md#troubleshooting)
 
 </details>
 
-## A bug that blocked release
+## What you get
 
-In the [browser journey](tests/studio.e2e.cjs), changing `Math.ceil` to `Math.floor` made the estimator promise delivery a day early. A test caught the error at both 390 and 1366 pixels.
-
-![Failed requirement R1 is linked to defect D1. Studio shows the expected 4 and received 3 and reopens Development.](.github/media/studio-defect.webp)
-
-| Build | Browser checks | Decision |
+| Ask for | Download | Automatic checks |
 | --- | --- | --- |
-| 1 | **4/6** | Studio logged the failed requirement, captured the screen and reopened development. |
-| 2 | **6/6** | The calculation was fixed. A simulated reviewer asked for an ETA label and added `text h1 ETA` to future checks. |
-| 3 | **8/8** | The new regression passed at both widths. The test exercised acceptance, release and the next feedback cycle. |
+| A quote calculator or interactive checklist | `index.html` | Real clicks, values and text in a fresh browser at phone and desktop widths. Script errors, horizontal overflow and missing labels can block delivery. |
+| A launch plan with rollback steps | `document.md` | Title, sections, required terms, unfinished placeholders and selected active markup. |
+| A customer tracker with fictional examples | `data.csv` | Unique headers, required columns, consistent row widths and common spreadsheet formula prefixes. |
 
-[See the release screen](.github/media/studio-live.webp) · [Reproduce the failure](docs/studio.md#reproduce-a-repair) · [Write a browser scenario](docs/studio.md#browser-steps)
+Download just the product, or keep the **delivery ZIP** with `START.md` and `delivery.json`. The record includes decisions, test cases, observed results, repairs, AI review and the file’s SHA-256. Inspect it for private information before sharing.
 
-## How the work stays connected
+## How a release earns its status
 
-| Stage | What you do | What Studio records or checks |
+1. **Define the outcome.** A product session turns the request into observable criteria and flags unsupported work. An architect compares two approaches, including privacy, rights and failure risks.
+2. **Design the tests first.** The designer describes the interface or file structure. A separate session writes acceptance checks before implementation. The repair session cannot rewrite them.
+3. **Build and verify.** Studio runs the checks independently of the model. A fresh AI session reviews the output and evidence against the request. A failed check or rejected review triggers up to two automatic repairs and retests.
+4. **Keep the evidence.** Only a checked, reviewed file can be downloaded. Feedback creates a new version. Web app revisions also replay up to eight earlier scenarios. You can still download earlier versions.
+
+To replay checks on a trusted delivery without a model or the original database, run `python verify.py path/to/product.zip` from Studio. For portable Windows use `runtime\python\python.exe`. This checks consistency and behavior. Review the source, facts, rights and requirements yourself before real use.
+
+[Workflow implementation](studio/workflow.py) · [Offline contracts](tests/test_auto.py) · [Browser journey](tests/studio.e2e.cjs) · [Versioned test policies](docs/studio.md#methods)
+
+<details>
+<summary><strong>See a release blocked by a real calculation error</strong></summary>
+
+In the guided estimator test, changing `Math.ceil` to `Math.floor` promised delivery a day early. The browser caught the error at 390 and 1366 pixels.
+
+![Requirement R1 returned 3 days instead of 4. Studio recorded defect D1 and reopened development.](.github/media/studio-defect.webp)
+
+| Build | Results | Decision |
 | --- | --- | --- |
-| Requirements → Solution | Identify the user and success metric. Compare two approaches. | Numbered criteria, owner, risks, workdays, cost and budget limit. |
-| Design → Development | Map each requirement to a task and browser scenario. Edit or import HTML. | A source snapshot and SHA-256 digest for each submitted build. |
-| Testing → User review | Run Playwright and try the same build. Reject a defect or accept the fixes. | Per-viewport results, failed steps, review notes and regression checks. |
-| Release → Feedback | Download a version, restore a previous one or start another cycle. | Release archive, rollback plan, observed outcome and actual versus planned hours. |
+| 1 | **4/6** | Record a defect and capture the failing screen. |
+| 2 | **6/6** | A simulated reviewer asked for an ETA label and a regression test. |
+| 3 | **8/8** | The regression passed at both widths. The test continued through release and feedback. |
 
-**Bring your own coding tool.** Export `TASK.md`, `PRODUCT.md`, `checks.json` and the source. Return the edited `index.html` for testing. An optional local Ollama model can draft requirements, solutions, tests and fixes. You decide what to apply and approve.
+[Reproduce this example](docs/studio.md#reproduce-a-repair) · [Browser steps](docs/studio.md#browser-steps) · [Release screen](.github/media/studio-live.webp)
 
-**Repeat a release check.** Run `python verify.py path/to/product.zip` (portable Windows uses `runtime\python\python.exe` in place of `python`) from Studio with a trusted product release. It checks the archive against its review record and replays the scenarios without opening the project database.
+</details>
 
-**Evolve the process.** Save versioned test widths, repeat counts and basic accessibility checks. Studio can check upstream Spec Kit and Playwright releases on request. Active iterations keep their original policy. [Methods and data handling](docs/studio.md#methods)
+## Privacy and limits
 
-## Start from real user requests
+Studio runs on loopback and stores projects in local SQLite. No model weights, personal configuration or credentials ship with it. Local adapters use fixed loopback endpoints. Confirm how your server handles requests. **Claude Code may send project content to its configured provider and incur charges**, including when managed through CC Switch. Studio asks before invoking it. Keep secrets out of requests and files.
 
-Use **Research** to compare public GitHub projects. In a [snapshot of 139 issues](web/sample.json) from five meeting apps, four requests across two repos mentioned automatic recording. One related issue was marked completed. Check the original threads, then use **Start project** to carry the selected evidence into Studio.
+This release targets self-contained browser tools, documents and CSV data. It cannot deploy a service, provision accounts, produce native software or operate hardware. AI review can miss errors. Only run trusted code. [Data and trust](docs/studio.md#data-and-trust)
 
-[Read the brief](examples/automatic-recording.md) · [Watch the research demo](.github/media/tour.gif?raw=true) · [Download research only](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html) · [Python CLI](docs/guide.md#command-line)
+## Discover requests on GitHub
 
-## Scope and privacy
+Research compares public issues across repositories. In a [snapshot of 139 issues](web/sample.json) from five meeting apps, four open requests across two projects mentioned automatic recording. One related issue was marked completed. Check the original threads. Select **Draft a web app request** to edit an excerpt in AI delivery, or **Start project** to attach the brief to a guided project. Live research and optional version checks contact GitHub.
 
-Studio is a single-user local workspace for self-contained HTML, CSS and JavaScript. It creates downloadable builds. Hosting, shared accounts, backend deployment and production monitoring remain external. Only run trusted code. Live scans and upstream version checks contact GitHub. Local projects use SQLite. [Read the operating limits](docs/studio.md#data-and-trust)
+[Read the brief](examples/automatic-recording.md) · [Research demo](.github/media/tour.gif?raw=true) · [Standalone research app](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html) · [Python CLI](docs/guide.md#command-line)
 
 ---
 

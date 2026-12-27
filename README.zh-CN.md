@@ -1,10 +1,10 @@
 <p align="center">
-  <img src=".github/media/studio-cover-zh.webp" width="100%" alt="GapTrail Studio — 从用户需求到可验收的 Web 产品">
+  <img src=".github/media/studio-cover-zh.webp" width="100%" alt="GapTrail Studio — 说出需求，AI 制作并验证交付物">
 </p>
 
 <p align="center">
-  <strong>把一个想法做成能运行、能验收、能交付的单页 Web 应用。</strong><br>
-  从自己的需求或 GitHub 用户反馈出发，写下验收条件，让浏览器实测。发现问题就退回开发，确认修复后交付源码和测试记录。
+  <strong>说出需求，让 AI 制作并验证成品。</strong><br>
+  用自己电脑上的模型环境生成单页应用、Markdown 文档或 CSV 表格。工作台自动规划、制作、检查和修复，完成后直接下载。
 </p>
 
 <p align="center">
@@ -22,18 +22,18 @@
   <a href="https://github.com/leoleinuo/GapTrail/releases">历史版本</a>
 </p>
 
-![工作台新建项目页，可选反馈收集台、工期估算器或自定义 HTML，右侧显示完整的八个交付阶段。](.github/media/studio-new-zh.webp)
+![自动交付首页输入报价计算器需求，选择本机服务后即可开始制作。](.github/media/studio-automatic-zh.webp)
 
 ## 快速开始
 
-**[Windows x64 免安装版](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio-Windows-x64.zip)** 已内置 Python、Node.js 和 Playwright Core，电脑只需装有 Edge 或 Chrome。macOS、Linux 或已有 Python 3.10+ 和 Node.js 20+ 环境的用户可以下载**[标准版](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip)**，同样需要 Edge 或 Chrome。两种版本的内置示例都支持离线体验，无需注册或配置模型。
+1. **下载并完整解压** [Windows x64 免安装版](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio-Windows-x64.zip) 或[标准版](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip)。免安装版内置 Python、Node.js 和 Playwright Core。标准版需要 Python 3.10+ 和 Node.js 20+。网页测试需要 Edge 或 Chrome。
+2. **使用自己的模型环境**。在 Ollama 中准备本地对话模型，或启动 LM Studio 本地服务。也可以确认后使用已安装的 Claude Code。[环境适配和隐私](docs/studio.zh-CN.md#模型环境)
+3. **启动工作台**。Windows 双击 `start-studio.cmd`，macOS 和 Linux 执行 `python3 studio.py`。保持终端打开，在 **AI 自动交付** 里描述需求，点击 **开始制作**。
+4. **预览并下载成品**。展开 **查看过程与验收证据** 可以核对实测结果。需要改动时，补充一句反馈即可制作下一版。
 
-从 0.2.0 升级时，请先退出旧版，再将旧目录的 `.gaptrail/` 复制到新版目录。[查看升级与回退说明](CHANGELOG.md)
+> **试着输入**　做一个手机上也能用的项目报价工具。工时乘以时薪，再按百分比优惠。空值或负数要提示错误。10 小时、时薪 50 元、优惠 10% 时应该显示 450.00 元。
 
-1. 完整解压 ZIP。Windows 双击 `start-studio.cmd`。macOS 或 Linux 在解压目录执行 `python3 studio.py`。
-2. 选择**工期估算器**。核对三条需求，填写负责人，检查预算，确认设计。示例已附可编辑的源码和测试步骤。
-3. 核对开发任务，填写提交说明，提交构建并运行全部测试。进入体验验收后，输入 **20 小时、每天 6 小时**，应得到 **4 个工作日**。
-4. 确认体验，写下回退条件和操作，创建本地版本。下载产品包并解压，打开 `index.html` 即可使用。整包还含内部记录和截图，分享前请检查。
+还没有模型时，可以选择 **手动工作流 → 工期估算器**，用内置示例离线体验测试、验收和交付。[复现修复过程](docs/studio.zh-CN.md#复现一次修复) · [升级和回退](CHANGELOG.md)
 
 <details>
 <summary><strong>从源码启动</strong></summary>
@@ -45,48 +45,59 @@ npm ci --ignore-scripts
 python studio.py
 ```
 
-部分系统使用 `python3`。保持终端开启，按 Ctrl+C 停止服务。更换安装目录前请备份 `.gaptrail/`。[安装与常见问题](docs/studio.zh-CN.md)
+部分系统使用 `python3`。按 Ctrl+C 停止服务。升级前备份 `.gaptrail/`。[常见问题](docs/studio.zh-CN.md#常见问题)
 
 </details>
 
-## 一次被拦下的交付
+## 能交付什么
 
-在[浏览器端到端测试](tests/studio.e2e.cjs)中，我们故意把向上取整 `Math.ceil` 改成向下取整 `Math.floor`，工期就少算了一天。浏览器在 390 和 1366 像素两个屏宽都发现了这个错误。
-
-![需求 R1 应该得到 4 天，实际得到 3 天。系统记录缺陷 D1，并退回开发与修复。](.github/media/studio-defect-zh.webp)
-
-| 构建 | 浏览器检查 | 处理结果 |
+| 你想要的产品 | 下载文件 | 自动检查 |
 | --- | --- | --- |
-| 第 1 次 | **4/6** | 需求 R1 在两个屏宽上都失败。系统记录缺陷、截图，退回开发。 |
-| 第 2 次 | **6/6** | 工期已修复。模拟体验验收时，要求标题明确标注 ETA，并追加回归步骤 `text h1 ETA`。 |
-| 第 3 次 | **8/8** | 新增检查也在两个屏宽上通过。测试继续走完验收、交付和下一轮反馈。 |
+| 报价工具、交互式清单 | `index.html` | 在手机和桌面宽度下实际输入、点击、核对结果。脚本报错、横向溢出、缺少输入标签等问题会拦截交付。 |
+| 发布方案、回退操作手册 | `document.md` | 标题、章节、必需内容、未完成占位符和部分可执行标记。 |
+| 带虚构示例的客户跟进表 | `data.csv` | 表头唯一性、必需列、每行列数和常见表格公式前缀。 |
 
-[查看交付界面](.github/media/studio-live-zh.webp) · [复现修复过程](docs/studio.zh-CN.md#复现一次修复) · [编写浏览器测试](docs/studio.zh-CN.md#浏览器步骤)
+可以只下载成品，也可以保存 **交付资料 ZIP**，其中另有 `START.md` 和 `delivery.json`。资料记录方案选择、验收步骤、实测结果、修复、AI 评审和文件的 SHA-256 摘要。对外分享前请检查是否包含内部信息。
 
-## 每一环如何衔接
+## 一份成品怎样通过验收
 
-| 阶段 | 你做的决定 | 工作台负责的记录和检查 |
+1. **先定目标**。产品会话把需求整理成可观察的结果，识别超出能力范围的任务。方案会话比较两条实现路径，评估隐私、授权和失败风险。
+2. **先写验收，再制作**。设计会话定义交互或文件结构，测试会话提前写好验收条件。修复会话只能改成品，不能改测试来换取通过。
+3. **实测并复核**。工作台独立执行检查。新的 AI 会话对照原需求、成品和证据做体验评审。检查失败或评审退回时，最多自动修复并复测两次。
+4. **保留每一版**。只有同一份成品通过检查和评审后，才会开放下载。收到反馈后另建版本，网页应用还会复跑最多八组旧场景。之前的版本保留下载入口。
+
+在工作台目录对可信交付包执行 `python verify.py path/to/product.zip` 就能复验，不需要模型或原项目数据库。免安装版用 `runtime\python\python.exe` 替代 `python`。复验用于检查文件和记录的一致性、重跑测试。实际使用前仍要核对代码、事实、授权和业务需求。
+
+[工作流实现](studio/workflow.py) · [自动交付测试](tests/test_auto.py) · [浏览器端到端测试](tests/studio.e2e.cjs) · [研发方法与规则版本](docs/studio.zh-CN.md#方法演进)
+
+<details>
+<summary><strong>看一次真实计算错误怎样被拦下</strong></summary>
+
+在手动工作流的工期估算器测试里，把向上取整 `Math.ceil` 改为向下取整 `Math.floor`，工期就少算了一天。浏览器在 390 和 1366 像素两个宽度都发现了错误。
+
+![需求 R1 应为 4 天，实际得到 3 天。系统记录缺陷 D1，退回开发。](.github/media/studio-defect-zh.webp)
+
+| 构建 | 检查结果 | 处理 |
 | --- | --- | --- |
-| 需求定义 → 方案决策 | 定义用户、目标和成功指标，比较两条实现路径 | 验收编号、负责人、风险、工期、成本和预算上限 |
-| 交互与设计 → 开发与修复 | 为每条需求指定开发任务和测试步骤，编辑或导入 HTML | 每次提交的源码快照和 SHA-256 摘要 |
-| 自动化测试 → 体验验收 | 运行 Playwright，亲自试用同一份构建，决定退回或通过 | 各屏宽结果、失败步骤、修复说明和回归检查 |
-| 打包交付 → 运营与反馈 | 下载版本、回退或开始新一轮 | 版本归档、回退预案、实测指标、预计与实际工时对比 |
+| 1 | **4/6** | 登记缺陷并保存失败截图。 |
+| 2 | **6/6** | 修正计算后，模拟验收又提出增加 ETA 标题和回归检查。 |
+| 3 | **8/8** | 新旧场景在两个宽度下全部通过，进入交付和反馈环节。 |
 
-**使用你自己的编程工具。** 导出含 `TASK.md`、`PRODUCT.md`、`checks.json` 和代码的工作包，改好 `index.html` 再导回测试。可选的本机 Ollama 模型能起草需求、方案、测试和修复代码，采用和验收由你决定。
+[复现过程](docs/studio.zh-CN.md#复现一次修复) · [浏览器步骤](docs/studio.zh-CN.md#浏览器步骤) · [交付界面](.github/media/studio-live-zh.webp)
 
-**独立复验交付物。** 在工作台目录对可信产品包执行 `python verify.py path/to/product.zip`，程序会核对验收记录并重新运行浏览器检查，无需原项目数据库。免安装版请把命令中的 `python` 换成 `runtime\python\python.exe`。
+</details>
 
-**按迭代改进研发方法。** 屏宽、重复次数和基础无障碍检查都可按版本保存。工作台支持核对 Spec Kit 和 Playwright 的官方新版本，进行中的迭代沿用原有规则。[方法演进与数据处理](docs/studio.zh-CN.md#方法演进)
+## 隐私与适用范围
 
-## 从真实用户反馈出发
+工作台只监听本机地址，项目保存在本地 SQLite 中。发行包不含模型权重、个人配置或凭据。本地适配器使用固定回环地址，请自行确认服务端是否转发请求。**Claude Code 可能将项目内容发给当前配置的服务商并产生费用**，包括由 CC Switch 管理的配置。调用前工作台会要求确认。请勿把密钥放入需求或文件。
 
-在**创意侦察**中对比 GitHub 公开项目。以五款会议工具的 [139 条 Issue 样本](web/sample.json) 为例，两个项目中共有 4 条未关闭的自动录制需求，另有 1 条相关讨论标记为已完成。核实原帖后，点击**带入研发工作台**，就能把选中的主题和证据放进项目。
+当前可交付自包含的单页工具、文档和 CSV 数据。暂不支持部署后端、开通账号、制作原生软件或控制硬件。AI 评审可能漏掉问题，请只运行可信代码。[数据与安全](docs/studio.zh-CN.md#数据与安全)
 
-[阅读简报](examples/automatic-recording.zh-CN.md) · [观看调研动图](.github/media/tour-zh.gif?raw=true) · [下载独立调研版](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html) · [Python 命令行](docs/guide.zh-CN.md#命令行)
+## 从 GitHub 发现真实需求
 
-## 适用范围与隐私
+创意侦察可以横向比较多个开源仓库。五款会议工具的 [139 条 Issue 样本](web/sample.json)中，两个项目共有 4 条未关闭的自动录制需求，另有 1 条相关讨论标记为已完成。核实原帖后点击 **用 AI 做网页工具**，即可在输入框中修改需求和摘录。也可以将完整简报带入手动工作流。实查和可选的版本核对会访问 GitHub。
 
-Studio 面向本地单用户，支持把 HTML、CSS 和 JavaScript 放在一个文件中的 Web 应用。交付物是可下载的产品包，多人账号、后端部署、网站托管和生产监控需另行安排。请只运行可信代码。实查和版本核对会访问 GitHub，项目数据保存在本机 SQLite 中。[查看运行边界](docs/studio.zh-CN.md#数据与安全)
+[阅读简报](examples/automatic-recording.zh-CN.md) · [调研演示](.github/media/tour-zh.gif?raw=true) · [独立调研版](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html) · [Python 命令行](docs/guide.zh-CN.md#命令行)
 
 ---
 

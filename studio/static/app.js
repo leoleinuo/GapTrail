@@ -177,6 +177,34 @@ $('modal').onclose = () => {
   $('inside').innerHTML = '';
 };
 const errors = () => ({
+  idea: t('请写下产品需求，最多 4000 字。', 'Describe the outcome in up to 4,000 characters.'),
+  unavailable: t(
+    '未检测到可用模型，请检查本机服务或客户端。',
+    'No model available. Check the local service or client.',
+  ),
+  credential: t(
+    '可能包含密钥或凭据，已拦截。请移除敏感信息。',
+    'Potential credentials detected. Remove sensitive data before retrying.',
+  ),
+  external: t('请先确认客户端的服务商。', 'Confirm provider access first.'),
+  inference: t(
+    '模型未完成本次请求，请核对服务是否可用后继续。',
+    'Inference could not finish. Check the selected service and resume.',
+  ),
+  output: t(
+    '模型返回的内容不完整，未交付。可以重试此阶段。',
+    'The response was incomplete. Resume to retry this stage.',
+  ),
+  repair_limit: t(
+    '已达到自动修复上限，未交付。查看检查证据，继续可再修复一次。',
+    'Repair limit reached. Review the evidence, then resume for one more attempt.',
+  ),
+  job_busy: t(
+    '本机正在执行其他任务。请稍后重试。',
+    'Another job is running on this computer. Try again after it finishes.',
+  ),
+  inactive: t('任务已结束，请刷新。', 'This job already ended. Refresh the page.'),
+  interrupted: t('本次执行中断，已保存完成的步骤。', 'Interrupted. Completed stages are saved.'),
   ollama: t(
     '未连接本地模型。请启动 Ollama 并准备本地模型，或直接编辑和导出工作包。',
     'No local model. Start Ollama with an installed model, or edit manually and export your workspace.',
@@ -307,17 +335,20 @@ async function route() {
     overview = await api('overview');
     const dest = location.hash.slice(1);
     p = null;
-    if (/^p\/[a-f0-9]{16}$/.test(dest)) {
+    job = null;
+    stopping = false;
+    clearTimeout(autoTimer);
+    if (/^job\/[a-f0-9]{16}$/.test(dest)) {
+      job = await api('jobs/' + dest.slice(4));
+      view = 'job';
+    } else if (!dest || dest === 'auto') {
+      view = 'auto';
+    } else if (/^p\/[a-f0-9]{16}$/.test(dest)) {
       p = await api(dest);
       screen = p.stage;
       view = 'project';
     } else {
-      view =
-        dest === 'methods'
-          ? 'methods'
-          : dest === 'new' || (!overview.projects.length && dest !== 'home')
-            ? 'new'
-            : 'home';
+      view = dest === 'methods' ? 'methods' : dest === 'new' ? 'new' : 'home';
       group = sessionStorage.getItem('gaptrail-research') ? 'custom' : 'inbox';
     }
     if (view === 'methods' && overview.methods[0].watch) {
@@ -358,27 +389,35 @@ function shell(content) {
         .join('')
     : '';
   const links =
+    nav('#auto', 'run', t('AI 自动交付', 'AI delivery'), view === 'auto' || view === 'job') +
     nav('#home', 'grid', t('项目空间', 'Projects'), view === 'home') +
     nav('/research', 'scan', t('创意侦察', 'Research')) +
     nav('#methods', 'gear', t('研发方法', 'Methods'), view === 'methods');
-  const title = p
-    ? esc(p.name)
-    : view === 'methods'
-      ? t('研发方法', 'Methods')
-      : view === 'new'
-        ? t('新建项目', 'New project')
-        : t('全部项目', 'All projects');
+  const title =
+    view === 'auto' || view === 'job'
+      ? t('自动交付', 'AI delivery')
+      : p
+        ? esc(p.name)
+        : view === 'methods'
+          ? t('研发方法', 'Methods')
+          : view === 'new'
+            ? t('新建项目', 'New project')
+            : t('全部项目', 'All projects');
   return (
-    '<div class="shell"><aside class="rail" id="rail"><a class="brand" href="#home"><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"><path d="M2 28 16 4l5 8m-7 16L27 5l11 22H24"/></svg>GapTrail<span>Studio</span></a>' +
+    '<div class="shell"><aside class="rail" id="rail"><a class="brand" href="#auto"><svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round"><path d="M2 28 16 4l5 8m-7 16L27 5l11 22H24"/></svg>GapTrail<span>Studio</span></a>' +
     btn('closeNav', t('收起菜单', 'Close menu'), 'mobile quiet', 'back') +
     links +
     '<hr><div class="k">' +
     (p ? t('交付流程', 'Delivery') : t('工作区', 'Workspace')) +
     '</div>' +
     (items ||
-      nav('#new', 'add', t('新建项目', 'New project'), view === 'new') +
+      nav('#new', 'add', t('手动工作流', 'Guided workflow'), view === 'new') +
+        (overview.jobs || [])
+          .slice(0, 4)
+          .map((x) => nav('#job/' + x.id, 'file', esc(x.name.slice(0, 26)), job?.id === x.id))
+          .join('') +
         overview.projects
-          .slice(0, 6)
+          .slice(0, 4)
           .map((x) => nav('#p/' + x.id, 'file', esc(x.name)))
           .join('')) +
     '<div class="spacer"></div><div class="status">' +
@@ -445,7 +484,7 @@ function home() {
     t('从调研开始', 'Start with research') +
     '</a></div></div></div><div class="four">' +
     [
-      t('项目总数', 'Projects'),
+      t('手动项目', 'Guided projects'),
       t('待体验', 'In review'),
       t('待验证缺陷', 'Open defects'),
       t('交付版本', 'Releases'),
@@ -453,6 +492,7 @@ function home() {
       .map((x, i) => '<div class="card"><p>' + x + '</p><div class="stat">' + stats[i] + '</div></div>')
       .join('') +
     '</div>' +
+    recentJobs() +
     (stats[0]
       ? '<h2>' +
         t('我的项目', 'My projects') +
@@ -1255,8 +1295,8 @@ function methods() {
     (current.accessibility ? 'checked' : '') +
     '>' +
     t(
-      '检查页面语言、标题、图片 alt 和常用表单标签',
-      'Check document language, title, image alt attributes and common form labels',
+      '手动项目检查语言、标题、图片 alt 和常用表单标签（自动项目始终开启）',
+      'Check language, title, alt text and labels in guided projects. Always on for AI delivery.',
     ) +
     '</label>' +
     (proposed && current.repeat < 3
@@ -1629,10 +1669,21 @@ function bindProject() {
   );
 }
 function render() {
+  clearTimeout(autoTimer);
   document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-  document.title = (p?.name ? p.name + ' · ' : '') + 'GapTrail Studio';
+  document.title = (job?.name || p?.name ? (job?.name || p.name) + ' · ' : '') + 'GapTrail Studio';
   $('app').innerHTML = shell(
-    p ? project() : view === 'methods' ? methods() : view === 'new' ? createView() : home(),
+    view === 'auto'
+      ? launchView()
+      : view === 'job'
+        ? jobView()
+        : p
+          ? project()
+          : view === 'methods'
+            ? methods()
+            : view === 'new'
+              ? createView()
+              : home(),
   );
   $('openNav').setAttribute('aria-label', t('打开菜单', 'Open menu'));
   bind('openNav', () => $('rail').classList.add('visible'));
@@ -1641,11 +1692,13 @@ function render() {
     .querySelectorAll('.nav')
     .forEach((b) => b.addEventListener('click', () => $('rail').classList.remove('visible')));
   bind('lang', () => {
-    if (!confirmed()) return;
-    dirty = false;
+    const draft = $('request')?.value;
+    if (draft === undefined && !confirmed()) return;
+    dirty = !!draft;
     lang = lang === 'zh' ? 'en' : 'zh';
     localStorage.setItem('studio.lang', lang);
     render();
+    if (draft !== undefined && $('request')) $('request').value = draft;
   });
   bind('help', () =>
     modal(
@@ -1663,6 +1716,10 @@ function render() {
         '</div>',
     ),
   );
+  if (view === 'auto' || view === 'job') {
+    bindAuto();
+    return;
+  }
   if (p) {
     bindProject();
     return;

@@ -75,6 +75,27 @@ async function execute(page, input) {
   }
 }
 
+// After recording the specified outcome, try the same action with a blank
+// numeric field. Skip controls that have disappeared after a page transition.
+async function checkUsability(page, steps) {
+  const firstHeading = page.locator('h1').first();
+  if (!(await firstHeading.isVisible()) || !(await firstHeading.innerText()).trim())
+    throw Error('Add a visible h1 with the product title');
+  const assertNumbers = async () => {
+    if (/\b(?:NaN|[+-]?Infinity)\b/.test(await page.locator('body').innerText()))
+      throw Error('Invalid number shown. Validate blank and non-finite numeric input.');
+  };
+  await assertNumbers();
+  const click = steps.match(/^click\s+(\S+)$/m);
+  const field = page.locator('input[type=number]:visible:enabled:not([readonly])').first();
+  if (!click || !(await field.isVisible())) return;
+  const action = page.locator('css=' + click[1]);
+  if (!(await action.isVisible()) || !(await action.isEnabled())) return;
+  await field.fill('');
+  if (await action.isEnabled()) await action.click();
+  await assertNumbers();
+}
+
 async function run(spec) {
   const executablePath = browserPath();
   if (!executablePath) throw Error('No browser found. Install Edge or Chrome, or set GAPTRAIL_BROWSER.');
@@ -93,6 +114,9 @@ async function run(spec) {
             reducedMotion: 'reduce',
           });
           const page = await context.newPage();
+          context.on('page', (extra) => {
+            if (extra !== page) extra.close().catch(() => {});
+          });
           const errors = [];
           page.setDefaultTimeout(1800);
           page.on('pageerror', (e) => errors.push(e.message));
@@ -121,6 +145,13 @@ async function run(spec) {
               () => document.documentElement.scrollWidth - window.innerWidth,
             );
             if (overflow > 1) throw Error('Horizontal overflow: ' + overflow + 'px');
+            if (errors.length) throw Error('JavaScript: ' + errors[0]);
+            if (spec.policy.observations) {
+              row.observation = await page.evaluate(() =>
+                document.body.innerText.replace(/\s+/g, ' ').slice(0, 420),
+              );
+            }
+            if (spec.policy.usability) await checkUsability(page, item.steps);
             if (errors.length) throw Error('JavaScript: ' + errors[0]);
             row.ok = true;
           } catch (err) {

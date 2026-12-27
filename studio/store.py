@@ -3,6 +3,7 @@
 import base64
 import io
 import json
+import os
 import re
 import sqlite3
 import subprocess
@@ -14,6 +15,7 @@ from urllib.request import Request, urlopen
 
 from . import ROOT
 from . import engine as e
+from .privacy import minimal_env
 
 HERE = Path(__file__).resolve().parent
 
@@ -44,12 +46,13 @@ def run_browser(source, cases, policy):
                 ),
             ),
             cwd=HERE,
+            env=minimal_env()
+            | {k: os.environ[k] for k in ("GAPTRAIL_BROWSER",) if k in os.environ},
             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
         )
     except (subprocess.TimeoutExpired, OSError) as exc:
         raise e.Invalid("runner") from exc
     if result.returncode:
-        print(result.stderr[:600], flush=True)
         raise e.Invalid("runner")
     return json.loads(result.stdout)
 

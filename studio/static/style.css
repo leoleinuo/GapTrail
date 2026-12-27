@@ -914,3 +914,204 @@ dialog.large {
     animation: none !important;
   }
 }
+.autoPage {
+  max-width: 1060px;
+  margin: auto;
+  gap: 22px;
+}
+.autoPage .launchHero {
+  padding: 32px;
+}
+.launchHero h1 {
+  font-size: clamp(28px, 3vw, 40px);
+}
+.launchHero p {
+  max-width: 65%;
+}
+.composer {
+  padding: 24px;
+  gap: 16px;
+  background: linear-gradient(125deg, #191f27, #161b22);
+}
+.composer textarea {
+  font-size: 17px;
+  padding: 15px 18px;
+  line-height: 1.65;
+  background: var(--bg);
+  font-family: inherit;
+}
+.templates .sample {
+  font-size: 13px;
+  padding: 6px 12px;
+  background: transparent;
+  min-height: 37px;
+  border-radius: 24px;
+  color: #c2cfdd;
+}
+.templates .sample:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+#engine {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  min-height: 42px;
+  font-size: 14px;
+  padding: 6px 10px;
+}
+#providerPanel .row {
+  min-width: 0;
+  gap: 6px;
+}
+#providerPanel .quiet {
+  font-size: 13px;
+}
+#make {
+  min-width: 155px;
+}
+#privateInfo {
+  line-height: 1.55;
+}
+.stages,
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+.stages > div,
+.milestone {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 12px;
+}
+.stages b {
+  font-size: 15px;
+}
+.milestone {
+  flex-direction: row;
+  align-items: center;
+  color: var(--muted);
+  gap: 9px;
+  padding: 13px;
+  background: var(--field);
+}
+.milestone.active {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.milestone.done .num {
+  color: var(--ok);
+  background: #18362f;
+  border-color: #256753;
+}
+.traceAuto {
+  margin-top: 20px;
+}
+.autoPage h1,
+.autoPage p,
+.autoPage h3,
+.traceAuto li,
+.nav {
+  overflow-wrap: anywhere;
+}
+#receipt summary {
+  font-size: 15px;
+}
+.traceAuto h3 {
+  margin-bottom: 8px;
+}
+.docPreview {
+  max-width: 78ch;
+  margin: 0 auto;
+  padding: 20px 0;
+  line-height: 1.8;
+}
+.docPreview h2,
+.docPreview h3 {
+  margin: 24px 0 10px;
+}
+.docPreview p {
+  color: var(--ink);
+  margin: 10px 0;
+  white-space: pre-wrap;
+}
+.docPreview code {
+  color: var(--accent);
+}
+.tablePreview {
+  overflow: auto;
+}
+.tablePreview table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+}
+.tablePreview th,
+.tablePreview td {
+  border: 1px solid var(--line);
+  padding: 12px;
+  min-width: 8rem;
+  white-space: pre-wrap;
+}
+.tablePreview th {
+  background: var(--field);
+  color: var(--accent);
+}
+.tablePreview tr:nth-child(even) {
+  background: var(--rail);
+}
+@media (max-width: 1080px) {
+  .stages,
+  .milestones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  .autoPage .launchHero {
+    padding: 20px;
+  }
+  .launchHero p {
+    max-width: 100%;
+  }
+  .stages,
+  .milestones {
+    gap: 7px;
+  }
+  .stages > div,
+  .milestone {
+    padding: 11px;
+    font-size: 13px;
+  }
+  .stages b {
+    font-size: 14px;
+  }
+  #make {
+    width: 100%;
+  }
+  .composer {
+    gap: 10px;
+    padding: 15px;
+  }
+  .composer textarea {
+    font-size: 16px;
+  }
+  #engine {
+    max-width: 220px;
+  }
+  .templates {
+    gap: 6px;
+  }
+  .templates .sample {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .templates .ico {
+    display: none;
+  }
+}

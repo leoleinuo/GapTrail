@@ -4,10 +4,12 @@ Bug reports and patches in English or Chinese are welcome.
 
 ## Studio
 
+- Keep automated jobs in [studio/jobs.py](studio/jobs.py) and role prompts, tests and release rules in [studio/workflow.py](studio/workflow.py). Every repair must rerun the original checks. Preserve independent replay in [verify.py](verify.py).
+- Implement adapters in [studio/providers.py](studio/providers.py). Use synthetic data in [tests/test_auto.py](tests/test_auto.py). Never read a contributor's private provider settings, make a paid request or send prompts from CI. Keep browser subprocess environments minimal.
 - Keep state transitions and validation in [studio/engine.py](studio/engine.py). Add tests for both the happy path and rejected changes in [tests/test_studio.py](tests/test_studio.py).
 - Maintain atomic writes, stale edit detection and archived releases in [studio/store.py](studio/store.py). Keep untrusted browser input separate from run results and review history.
 - Update both languages in [studio/static/app.js](studio/static/app.js). Check the interface at phone and desktop widths. Update the [English](docs/studio.md) and [Chinese](docs/studio.zh-CN.md) guides together.
-- Use [studio/runner.cjs](studio/runner.cjs) for browser tests. A policy change must preserve the checks used by existing projects and releases. Review optional local model changes with mocked responses and keep model output out of approval logic.
+- Use [studio/runner.cjs](studio/runner.cjs) for browser tests. A policy change must preserve the checks used by existing projects and releases. Mock AI calls in tests. AI approval alone must never unlock downloads.
 
 ## Research
 
@@ -39,7 +41,7 @@ python tools/package_studio.py
 python tests/release_smoke.py
 ```
 
-The [browser journey](tests/studio.e2e.cjs) covers budget enforcement, failed checks, repairs, review, release, feedback, policy changes and HTML import. If needed, set `GAPTRAIL_BROWSER` to the browser executable and `PYTHON` to your interpreter. Set `STUDIO_SHOTS` to a private folder for screenshots.
+The [browser journey](tests/studio.e2e.cjs) uses scripted model replies with real browser execution. It covers automatic repair and download, budget enforcement, failed checks, repairs, review, release, feedback, policy changes and HTML import. If needed, set `GAPTRAIL_BROWSER` to the browser executable and `PYTHON` to your interpreter. Set `STUDIO_SHOTS` to a private folder for screenshots.
 
 Build distributions from an unmodified npm installation. The packager writes `GapTrail-Studio.zip`, `GapTrail.html` and `SHA256SUMS.txt` under `dist/`. The [smoke test](tests/release_smoke.py) extracts the app outside the checkout, tests the inbox, stops the service and independently replays a downloaded product release.
 

@@ -9,10 +9,14 @@ const { once } = require('node:events');
 async function main() {
   const root = resolve(__dirname, '..');
   const folder = mkdtempSync(join(tmpdir(), 'gaptrail-suite-'));
-  const cp = spawn(process.env.PYTHON || 'python', ['-u', 'studio.py', '--no-open', '--data', folder], {
-    cwd: root,
-    windowsHide: true,
-  });
+  const cp = spawn(
+    process.env.PYTHON || 'python',
+    ['-u', 'tests/fixture_studio.py', '--no-open', '--data', folder],
+    {
+      cwd: root,
+      windowsHide: true,
+    },
+  );
   const exe =
     process.env.GAPTRAIL_BROWSER ||
     [
@@ -60,6 +64,45 @@ async function main() {
       assert.equal(overflow, 0, name);
     };
     await p.goto(url);
+    await wait('request');
+    await p.waitForFunction(() => document.querySelector('#engine')?.value === 'ollama');
+    await p.locator('[data-example]').first().click();
+    await p.locator('#request').blur();
+    await capture('automatic');
+    await click('lang');
+    await p.waitForFunction(() => document.querySelector('#engine')?.value === 'ollama');
+    await p.locator('[data-example]').first().click();
+    await p.locator('#request').blur();
+    await capture('automatic-en');
+    await click('lang');
+    await p.waitForFunction(() => document.querySelector('#engine')?.value === 'ollama');
+    await p.setViewportSize({ width: 375, height: 812 });
+    await capture('automatic-mobile');
+    await p.setViewportSize({ width: 1440, height: 1024 });
+    // Only the model responses are synthetic. Run, repair, review and download via the real API.
+    await fill('request', 'Create a click counter with an Add button');
+    await click('make');
+    await wait('stopJob');
+    await p.reload();
+    await p.locator('#getProduct').waitFor({ timeout: 110000 });
+    assert.match(await p.innerText('.autoPage'), /1 次修复/);
+    assert.match(await p.innerText('.autoPage'), /4\/4/);
+    await click('seeProduct');
+    const frame = p.frameLocator('#autoPreview');
+    await frame.locator('#inc').click();
+    assert.equal(await frame.locator('#number').innerText(), '1');
+    await click('dismiss');
+    await p.locator('#receipt summary').first().click();
+    assert.match(await p.innerText('#receipt'), /R1/);
+    for (const id of ['getProduct', 'getBundle']) {
+      const [f] = await Promise.all([p.waitForEvent('download'), click(id)]);
+      await f.saveAs(join(folder, f.suggestedFilename()));
+    }
+    await p.setViewportSize({ width: 375, height: 812 });
+    await capture('delivery-mobile');
+    await p.setViewportSize({ width: 1440, height: 1024 });
+    console.log('Automated browser repair, review, preview and downloads passed');
+    await p.goto(url + '#new');
     await wait('create');
     await capture('new');
     const version = require('../package.json').version;
@@ -156,6 +199,11 @@ async function main() {
     await fill('note', 'Exercise tablet layouts and document checks');
     await click('applyMethod');
     await capture('methods');
+    await p.goto(url + 'research');
+    await p.locator('#researchApp').click();
+    await wait('request');
+    assert.match(await p.inputValue('#request'), /调研摘录|Unverified research/);
+    await fill('request', '');
     await p.goto(url + 'research');
     await p.locator('#copy + button').click();
     await wait('create');

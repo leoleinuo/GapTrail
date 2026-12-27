@@ -2,6 +2,19 @@
 
 Each stable release has a Git tag, a GitHub Release and checksums for its downloadable files. Studio follows [Semantic Versioning](https://semver.org/). During 0.x development, a minor release may change how a workspace works. Keep a backup before upgrading.
 
+## 0.4.0 — 2026-12-27
+
+[Download](https://github.com/leoleinuo/GapTrail/releases/tag/v0.4.0) · [Compare with 0.3.0](https://github.com/leoleinuo/GapTrail/compare/v0.3.0...v0.4.0)
+
+- Open on **AI delivery**. One request starts separate sessions for scope, options, design, tests, implementation, review and handoff. The guided workflow remains available without a model.
+- Discover Ollama and LM Studio on loopback or use an installed Claude Code CLI after explicit confirmation. The distributions contain no model weights, user settings or credentials.
+- Build a single offline HTML app, Markdown document or CSV table. Automated checks and AI review must pass on the same version. Repair attempts are bounded. Preview, download or replay an approved delivery with `verify.py`.
+- Resume interrupted jobs, request changes and retain prior versions. Related jobs receive distinct minor versions. Web app iterations carry forward up to eight previous browser scenarios.
+
+**Upgrade from 0.3.0** · Stop Studio, keep the original installation and copy the entire `.gaptrail/` folder into a newly extracted 0.4.0 directory before launch. New tables hold automated jobs and version counters. Use separate database copies. For rollback stop 0.4.0 and start the previous version with its original data. Subsequent changes remain in their respective directories.
+
+**中文升级说明** · 首页改为一句话自动交付，支持单页应用、Markdown 文档和 CSV 表格。手动工作流仍可离线使用。关闭旧版，完整备份并复制 `.gaptrail/` 到新版目录。新版会增加任务及版本记录表。回退时用原版和原数据启动，各版后续修改互相独立。
+
 ## 0.3.0 — 2026-12-27
 
 [Download](https://github.com/leoleinuo/GapTrail/releases/tag/v0.3.0) · [Compare with 0.2.0](https://github.com/leoleinuo/GapTrail/compare/v0.2.0...v0.3.0)

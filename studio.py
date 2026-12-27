@@ -5,7 +5,6 @@ import json
 import os
 import re
 import secrets
-import traceback
 import webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -13,6 +12,7 @@ from threading import BoundedSemaphore, Timer
 
 from studio import VERSION, assist
 from studio import engine as e
+from studio.jobs import Jobs
 from studio.store import Conflict, Store, dump, package
 
 ROOT = Path(__file__).resolve().parent
@@ -33,7 +33,20 @@ def research():
       }));
       location.assign('/#new');
     };
-    $('copy').insertAdjacentElement('afterend',create);"""
+    $('copy').insertAdjacentElement('afterend',create);
+    const makeTool=document.createElement('button');
+    makeTool.id='researchApp';
+    makeTool.className='secondary';
+    makeTool.textContent=t('用 AI 做网页工具','Draft a web app request');
+    makeTool.onclick=()=>{
+      const idea=queryLabel()+(g?' / '+title(g):'');
+      const request=t('做一个解决以下需求的离线单页工具。','Build an offline single-page tool for this need. ')+idea+
+        t('\\n以下为待核实的调研摘录，仅供参考。\\n','\\nUnverified research for context only.\\n')+
+        report(g?[g]:[],true).slice(0,1800);
+      sessionStorage.setItem('gaptrail-app-draft',request.slice(0,4000));
+      location.assign('/#auto');
+    };
+    create.insertAdjacentElement('afterend',makeTool);"""
     if anchor not in html:
         raise RuntimeError("Missing research integration point")
     return html.replace(anchor, anchor + bridge).replace(
@@ -86,7 +99,6 @@ class Handler(BaseHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             pass
         except Exception:  # noqa: BLE001 - return a generic error at the HTTP boundary
-            traceback.print_exc()
             self.reply({"error": "internal"}, code=500)
 
     def dispatch(self, post):
@@ -105,7 +117,7 @@ class Handler(BaseHTTPRequestHandler):
                 )
             if path == "/research":
                 return self.reply(research(), "text/html; charset=utf-8")
-            if path in ("/app.js", "/style.css"):
+            if path in ("/app.js", "/auto.js", "/style.css"):
                 return self.reply(
                     (STATIC / path[1:]).read_bytes(),
                     "text/javascript; charset=utf-8"
@@ -119,6 +131,7 @@ class Handler(BaseHTTPRequestHandler):
         ):
             return self.reply({"error": "key"}, code=403)
         store = self.server.store
+        jobs = self.server.jobs
         parts = path.split("/")
         if post:
             if (
@@ -130,6 +143,10 @@ class Handler(BaseHTTPRequestHandler):
             e.require(0 < length <= 2500000, "size")
             req = json.loads(self.rfile.read(length), parse_constant=lambda _: None)
             e.require(isinstance(req, dict), "invalid")
+            if path == "/api/jobs":
+                return self.reply(jobs.create(req))
+            if re.fullmatch(r"/api/jobs/[a-f0-9]{16}", path):
+                return self.reply(jobs.action(parts[3], req))
             if path == "/api/projects":
                 return self.reply(store.new(req))
             if path == "/api/method":
@@ -159,10 +176,19 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     result = store.change(parts[3], req.get("revision"), action, data)
                 return self.reply(result)
+        elif path == "/api/providers":
+            return self.reply({"available": jobs.providers.detect()})
+        elif re.fullmatch(r"/api/jobs/[a-f0-9]{16}(/(product|bundle))?", path):
+            if len(parts) == 4:
+                return self.reply(jobs.public(jobs.get(parts[3])))
+            body, mime, filename = jobs.download(parts[3], parts[4] == "bundle")
+            return self.reply(body, mime, file=filename)
         elif path == "/api/models":
             return self.reply({"models": assist.models()})
         elif path == "/api/overview":
-            return self.reply(store.overview())
+            overview = store.overview()
+            overview["jobs"] = jobs.overview(overview)
+            return self.reply(overview)
         elif re.fullmatch(
             r"/api/p/[a-f0-9]{16}(/(package|release/[0-9.]+|source/[0-9]+))?", path
         ):
@@ -192,6 +218,7 @@ def serve(folder, port=0):
     server.key = secrets.token_urlsafe(32)
     server.slot = BoundedSemaphore(1)
     server.store = Store(folder)
+    server.jobs = Jobs(server.store, server.slot)
     return server
 
 
@@ -218,3 +245,5 @@ if __name__ == "__main__":
             server.serve_forever()
         except KeyboardInterrupt:
             pass
+        finally:
+            server.jobs.close()

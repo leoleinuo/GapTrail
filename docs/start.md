@@ -4,21 +4,23 @@
 
 ## 开始使用
 
-1. 将整个 ZIP 解压到可写目录。Windows x64 免安装版只需已安装的 Edge 或 Chrome。标准版还需要 Python 3.10 及以上、Node.js 20 及以上。
-2. Windows 双击 `start-studio.cmd`。其他系统在解压目录执行 `python3 studio.py`。保持终端打开，按 Ctrl+C 停止服务。
-3. 选择**工期估算器**，确认需求，填写负责人并检查预算。逐项确认设计和代码，提交构建，运行测试。体验时，20 小时、每天 6 小时应得到 4 个工作日。
-4. 验收后创建本地版本。下载产品包并解压，单独打开 `index.html` 就能使用。完整 ZIP 中还有内部记录，公开前请检查。
+1. 把整个 ZIP 解压到可写目录。Windows x64 免安装版已含运行环境，标准版还需 Python 3.10+ 和 Node.js 20+。请安装 Edge 或 Chrome。
+2. Windows 双击 `start-studio.cmd`。其他系统在解压目录执行 `python3 studio.py`。保持终端打开，按 Ctrl+C 退出。
+3. 在 Ollama 中准备本机模型或启动 LM Studio 本地服务，点击 **重新检测**。使用 Claude Code 前请核对当前服务商，确认后可能联网发送项目内容并计费。发行包不含模型、账号或密钥。
+4. 在 **AI 自动交付** 输入一句需求，或点选报价工具、发布清单、客户跟进表任一示例，点击 **开始制作**。通过检查和 AI 评审后可以预览、下载成品或交付资料。要改版时补充反馈，之前的版本依然保留。
+5. 没有模型也可以选择 **手动工作流 → 工期估算器**，体验浏览器测试、体验验收和本地交付。
 
-项目保存在本目录的 `.gaptrail/`。升级或删除文件夹之前，请停止服务并备份该目录。只运行可信代码，使用本机账号保护数据。默认无需 API 密钥、联网或模型。
+工作区保存在 `.gaptrail/`，未额外加密。升级前关闭程序并备份整个目录。请勿输入凭据。AI 可能犯错，请检查生成代码、数据、版权和资料后再使用或分享。
 
 ## Get started
 
-1. Extract the whole ZIP to a writable folder. Windows x64 portable needs an installed Edge or Chrome browser. The standard ZIP also requires Python 3.10+ and Node.js 20+.
-2. On Windows double-click `start-studio.cmd`. On macOS or Linux run `python3 studio.py` in this folder. Keep the terminal open. Stop the server with Ctrl+C.
-3. Choose **Delivery estimator**, approve the requirements, name an owner and review the budget. Confirm the design and tasks, submit the build and run the tests. In review, 20 hours at 6 hours per day should give 4 working days.
-4. Accept and create a local release. Unzip the product download and open `index.html`. Review internal records before sharing the entire archive.
+1. Extract the entire ZIP to a writable folder. Windows x64 portable includes the runtimes. The standard ZIP requires Python 3.10+ and Node.js 20+. Install Edge or Chrome.
+2. On Windows double-click `start-studio.cmd`. On macOS or Linux run `python3 studio.py`. Keep that terminal open. Stop the server with Ctrl+C.
+3. Prepare a local model with Ollama or start the LM Studio local server and select **Refresh**. Claude Code can send content to its configured provider and incur charges after confirmation. No models, accounts or keys are included.
+4. In **AI delivery** enter a request or pick an example, then choose **Start building**. Preview or download after checks and AI review. Request a change to create a new version and keep the old one.
+5. Without a model, try **Guided workflow → Delivery estimator** to explore browser tests, approval and local release.
 
-Stop Studio and back up `.gaptrail/` in this folder before upgrading or deleting it. Protect your workspace with your OS account. Run only trusted source. An API key, network access and an AI model are optional.
+Stop Studio and back up the unencrypted `.gaptrail/` folder before upgrading. Keep credentials out of requests. Review generated files and internal records before use or sharing. AI can make mistakes.
 
 See `release.json` for the installed version and `CHANGELOG.md` for upgrade and rollback instructions. 版本信息见 `release.json`，升级和回退说明见 `CHANGELOG.md`。
 

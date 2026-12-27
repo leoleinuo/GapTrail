@@ -6,6 +6,7 @@ from http.client import HTTPException
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 from . import engine as e
+from .privacy import check_private
 
 
 class LocalOnly(HTTPRedirectHandler):
@@ -31,6 +32,7 @@ def models():
         for item in call("tags").get("models", [])
         if item.get("name")
         and not item.get("remote_host")
+        and not item.get("remote_model")
         and "cloud" not in item["name"].lower()
     ]
 
@@ -85,6 +87,7 @@ One step per line, single-token CSS selectors. Use fill #field value, click #but
 text #el substring, visible #element, count .row 1, value #field value. At least one assertion in each case.
 At implementation, return a complete index.html with inline styles and JavaScript only. Support all planned selectors.
 Do not load external resources, send data, navigate, open other windows or change the acceptance criteria."""
+    check_private(context)
     response = call(
         "chat",
         {
@@ -103,6 +106,7 @@ Do not load external resources, send data, navigate, open other windows or chang
         e.require(isinstance(output, dict) and set(output) == set(shape), "proposal")
         if stage == 1:
             e.require(output["choice"] in ("A", "B"), "proposal")
+        check_private(output)
         candidate = deepcopy(p)
         e.editable(candidate, output, stage in (0, 2))
         if stage == 3:
