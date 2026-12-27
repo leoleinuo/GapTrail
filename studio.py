@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import BoundedSemaphore, Timer
 
-from studio import assist
+from studio import VERSION, assist
 from studio import engine as e
 from studio.store import Conflict, Store, dump, package
 
@@ -44,7 +44,7 @@ def research():
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "GapTrailStudio/0.2"
+    server_version = f"GapTrailStudio/{VERSION}"
 
     def reply(self, content, mime="application/json; charset=utf-8", code=200, file=""):
         if isinstance(content, (list, dict)):
@@ -98,7 +98,10 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/":
                 html = (STATIC / "index.html").read_text(encoding="utf-8")
                 return self.reply(
-                    html.replace("@@key@@", self.server.key), "text/html; charset=utf-8"
+                    html.replace("@@key@@", self.server.key).replace(
+                        "@@version@@", VERSION
+                    ),
+                    "text/html; charset=utf-8",
                 )
             if path == "/research":
                 return self.reply(research(), "text/html; charset=utf-8")
@@ -195,6 +198,9 @@ def serve(folder, port=0):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--version", action="version", version=f"GapTrail Studio {VERSION}"
+    )
+    parser.add_argument(
         "--data",
         type=Path,
         default=Path(os.getenv("GAPTRAIL_HOME", str(ROOT / ".gaptrail"))),
@@ -204,7 +210,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     with serve(args.data, args.port) as server:
         home = f"http://127.0.0.1:{server.server_port}/"
-        print("GapTrail Studio", home, flush=True)
+        print("GapTrail Studio", VERSION, home, flush=True)
         print("Local database", server.store.path, flush=True)
         if not args.no_open:
             Timer(0.4, lambda: webbrowser.open(home)).start()

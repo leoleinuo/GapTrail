@@ -1,16 +1,22 @@
 # GapTrail Studio manual
 
-[Project overview](../README.md) · [简体中文](studio.zh-CN.md) · [Download Studio](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip) · [Research](guide.md)
+[Project overview](../README.md) · [简体中文](studio.zh-CN.md) · [Windows x64](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio-Windows-x64.zip) · [Standard ZIP](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip) · [Research](guide.md)
 
 Studio helps an individual developer or product lead validate small web products on one computer. Each project has its own criteria, decisions, source snapshots, tests and releases. Shipping requires a successful browser run and a review of that same build.
 
 ## Setup
 
-- Install Python 3.10+, Node.js 20+ and Edge or Chrome. Extract the entire distribution to a writable folder. It contains the pinned Playwright Core driver and its license notices. Use a locally installed browser.
+- **Windows x64 portable** includes Python, Node.js and Playwright Core. Keep the `runtime/` and `node_modules/` folders intact. For commands in this guide use `runtime\python\python.exe` and `runtime\node\node.exe` in place of `python` and `node`.
+- **Standard ZIP** requires Python 3.10+ and Node.js 20+. Both distributions need an installed Edge or Chrome browser. Extract the entire ZIP into a writable folder.
+- **Upgrading** from 0.2.0 preserves the database format. Stop the old service, keep the old directory and copy `.gaptrail/` into the new folder. If you configured a custom data path, use a separate copy for the new version. [Version history and rollback](../CHANGELOG.md)
 - Double-click `start-studio.cmd` on Windows. On macOS or Linux run `python3 studio.py` in the extracted folder. The terminal shows the local address and database path. Studio opens your browser. Stop the service with Ctrl+C.
 - For a source checkout run `npm ci --ignore-scripts` followed by `python studio.py` from the project root. The Windows launcher tries to install the driver if missing, which requires a connection.
 - To keep a stable bookmark and browser history, run `python studio.py --no-open --port 42865` and open the printed URL. The default port varies. Browser storage depends on the port. SQLite projects use the same folder across ports.
 - [GapTrail.html](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html) offers research on its own. For a direct handoff to Studio open **Research** from its sidebar and select **Start project** alongside the brief.
+
+## Check the installed version
+
+Run `python studio.py --version` or `.\start-studio.cmd --version` on Windows. The version in the sidebar and `release.json` should match the GitHub tag. For an integrity check, compare your ZIP's SHA-256 with the matching release's `SHA256SUMS.txt`. On Windows, use `Get-FileHash .\GapTrail-Studio-Windows-x64.zip -Algorithm SHA256`.
 
 ## Delivery workflow
 

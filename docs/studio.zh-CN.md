@@ -1,16 +1,22 @@
 # GapTrail Studio 工作台手册
 
-[项目首页](../README.zh-CN.md) · [English](studio.md) · [下载工作台](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip) · [创意侦察](guide.zh-CN.md)
+[项目首页](../README.zh-CN.md) · [English](studio.md) · [Windows 免安装版](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio-Windows-x64.zip) · [标准版](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip) · [创意侦察](guide.zh-CN.md)
 
 Studio 适合独立开发者和产品负责人在本机验证小型 Web 产品。每个项目有独立的需求、设计、代码、测试和交付历史。同一份构建必须完成浏览器检查和体验确认，才能生成正式产品包。
 
 ## 安装与启动
 
-- 准备 Python 3.10 及以上、Node.js 20 及以上、Edge 或 Chrome。解压整个发行包，放在有写入权限的目录。包内含锁定版本的 Playwright Core 和第三方许可。系统仍需安装浏览器。
+- **Windows x64 免安装版**内置 Python、Node.js 和 Playwright Core，请保留 `runtime/` 和 `node_modules/`。使用本手册的命令时，将 `python` 和 `node` 分别换成 `runtime\python\python.exe` 和 `runtime\node\node.exe`。
+- **标准版**需要 Python 3.10 及以上、Node.js 20 及以上。两种版本均需安装 Edge 或 Chrome。将整个发行包解压到有写入权限的目录。
+- **从 0.2.0 升级**时，先停止旧服务，保留原目录，将 `.gaptrail/` 复制到新版目录。使用自定义数据路径时，给新版指定一份独立副本。[版本和回退说明](../CHANGELOG.md)
 - Windows 双击 `start-studio.cmd`。macOS 或 Linux 在解压目录执行 `python3 studio.py`。终端显示本机网址和数据库位置，浏览器会自动打开。按 Ctrl+C 停止。
 - 从源码运行时，在项目根目录先执行 `npm ci --ignore-scripts`，再执行 `python studio.py`。Windows 启动器在缺少驱动时会尝试安装，此时需要联网。
 - 需要稳定的书签或调研历史时，执行 `python studio.py --no-open --port 42865`，打开终端给出的地址。未指定端口时系统会选择可用端口，浏览器存储随端口变化，SQLite 项目不受影响。
 - 只想调研可单独下载 [GapTrail.html](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html)。单文件版保留离线示例和 GitHub 检索，在 Studio 侧栏打开**创意侦察**才能直接把调研内容带入项目。
+
+## 核对安装版本
+
+执行 `python studio.py --version`，Windows 也可以用 `.\start-studio.cmd --version`。侧栏、`release.json` 和 GitHub 发布标签中的版本号应一致。Windows 可用 `Get-FileHash .\GapTrail-Studio-Windows-x64.zip -Algorithm SHA256` 计算校验值，与同一版本的 `SHA256SUMS.txt` 比对。
 
 ## 从需求到交付
 

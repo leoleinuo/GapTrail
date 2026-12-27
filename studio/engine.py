@@ -6,6 +6,7 @@ import json
 import re
 import secrets
 
+from . import VERSION
 from .catalog import starter
 
 STAGES = (
@@ -336,6 +337,7 @@ def apply(p, action, data, runner=None, policy=None):
             {
                 "time": now(),
                 "id": len(p["runs"]) + 1,
+                "studioVersion": VERSION,
                 "build": p["buildNo"],
                 "hash": p["candidate"],
                 "results": results,

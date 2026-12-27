@@ -8,7 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip"><img src=".github/media/studio-get.png" width="179" alt="Download Studio ZIP"></a>&nbsp;
+  <a href="https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio-Windows-x64.zip"><img src=".github/media/studio-get.png" width="172" alt="Windows x64 portable ZIP"></a>&nbsp;
+  <a href="https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip"><img src=".github/media/studio-standard.png" width="152" alt="Standard ZIP for an existing Python and Node setup"></a>&nbsp;
   <a href="https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html"><img src=".github/media/studio-sample.png" width="154" alt="Download the standalone research app"></a>
 </p>
 
@@ -17,6 +18,7 @@
   <a href="#quick-start">Quick start</a> &nbsp;·&nbsp;
   <a href="docs/studio.md">Studio manual</a> &nbsp;·&nbsp;
   <a href="docs/guide.md">Research guide</a> &nbsp;·&nbsp;
+  <a href="CHANGELOG.md">Changelog</a> &nbsp;·&nbsp;
   <a href="https://github.com/leoleinuo/GapTrail/releases">Releases</a>
 </p>
 
@@ -24,7 +26,9 @@
 
 ## Quick start
 
-**Studio** runs on one computer with Python 3.10+, Node.js 20+ and Edge or Chrome. The [release ZIP](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip) includes Playwright Core. The example works offline without an account or model.
+**[Windows x64 portable](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio-Windows-x64.zip)** includes Python, Node.js and Playwright Core. All you need is Edge or Chrome. For macOS, Linux or an existing Python 3.10+ and Node.js 20+ setup, choose the **[standard ZIP](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip)** and use Edge or Chrome. Both examples work offline without an account or model.
+
+Upgrading from 0.2.0? Stop Studio and copy the old `.gaptrail/` folder into the new version's folder. [Upgrade and rollback](CHANGELOG.md)
 
 1. Extract the whole ZIP. On Windows, double-click `start-studio.cmd`. On macOS or Linux, run `python3 studio.py` inside the extracted folder.
 2. Choose **Delivery estimator**. Review the three requirements, set an owner, check the budget and approve the design. The example includes editable code and browser steps.
@@ -70,7 +74,7 @@ In the [browser journey](tests/studio.e2e.cjs), changing `Math.ceil` to `Math.fl
 
 **Bring your own coding tool.** Export `TASK.md`, `PRODUCT.md`, `checks.json` and the source. Return the edited `index.html` for testing. An optional local Ollama model can draft requirements, solutions, tests and fixes. You decide what to apply and approve.
 
-**Repeat a release check.** Run `python verify.py path/to/product.zip` from Studio with a trusted product release. It checks the archive against its review record and replays the scenarios without opening the project database.
+**Repeat a release check.** Run `python verify.py path/to/product.zip` (portable Windows uses `runtime\python\python.exe` in place of `python`) from Studio with a trusted product release. It checks the archive against its review record and replays the scenarios without opening the project database.
 
 **Evolve the process.** Save versioned test widths, repeat counts and basic accessibility checks. Studio can check upstream Spec Kit and Playwright releases on request. Active iterations keep their original policy. [Methods and data handling](docs/studio.md#methods)
 

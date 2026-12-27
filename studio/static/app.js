@@ -383,7 +383,9 @@ function shell(content) {
           .join('')) +
     '<div class="spacer"></div><div class="status">' +
     t('本地服务', 'Local service') +
-    ' · v0.2.0</div></aside><div><header class="line"><div class="row">' +
+    ' · v' +
+    esc(document.querySelector('meta[name=studio-version]').content) +
+    '</div></aside><div><header class="line"><div class="row">' +
     btn('openNav', '', 'mobile quiet', 'menu') +
     '<span class="desk">Studio &nbsp; /</span> ' +
     title +

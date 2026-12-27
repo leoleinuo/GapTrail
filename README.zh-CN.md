@@ -8,7 +8,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip"><img src=".github/media/studio-get-zh.png" width="167" alt="下载研发工作台 ZIP"></a>&nbsp;
+  <a href="https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio-Windows-x64.zip"><img src=".github/media/studio-get-zh.png" width="185" alt="下载 Windows x64 免安装版"></a>&nbsp;
+  <a href="https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip"><img src=".github/media/studio-standard-zh.png" width="126" alt="下载标准版 ZIP"></a>&nbsp;
   <a href="https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail.html"><img src=".github/media/studio-sample-zh.png" width="163" alt="下载独立调研版"></a>
 </p>
 
@@ -17,14 +18,17 @@
   <a href="#快速开始">快速开始</a> &nbsp;·&nbsp;
   <a href="docs/studio.zh-CN.md">工作台手册</a> &nbsp;·&nbsp;
   <a href="docs/guide.zh-CN.md">调研指南</a> &nbsp;·&nbsp;
-  <a href="https://github.com/leoleinuo/GapTrail/releases">版本记录</a>
+  <a href="CHANGELOG.md">更新日志</a> &nbsp;·&nbsp;
+  <a href="https://github.com/leoleinuo/GapTrail/releases">历史版本</a>
 </p>
 
 ![工作台新建项目页，可选反馈收集台、工期估算器或自定义 HTML，右侧显示完整的八个交付阶段。](.github/media/studio-new-zh.webp)
 
 ## 快速开始
 
-**研发工作台**在本机运行，需要 Python 3.10 及以上、Node.js 20 及以上和 Edge 或 Chrome。[发行包](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip)已包含 Playwright Core，内置项目可以离线运行，无需注册或配置模型。
+**[Windows x64 免安装版](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio-Windows-x64.zip)** 已内置 Python、Node.js 和 Playwright Core，电脑只需装有 Edge 或 Chrome。macOS、Linux 或已有 Python 3.10+ 和 Node.js 20+ 环境的用户可以下载**[标准版](https://github.com/leoleinuo/GapTrail/releases/latest/download/GapTrail-Studio.zip)**，同样需要 Edge 或 Chrome。两种版本的内置示例都支持离线体验，无需注册或配置模型。
+
+从 0.2.0 升级时，请先退出旧版，再将旧目录的 `.gaptrail/` 复制到新版目录。[查看升级与回退说明](CHANGELOG.md)
 
 1. 完整解压 ZIP。Windows 双击 `start-studio.cmd`。macOS 或 Linux 在解压目录执行 `python3 studio.py`。
 2. 选择**工期估算器**。核对三条需求，填写负责人，检查预算，确认设计。示例已附可编辑的源码和测试步骤。
@@ -70,7 +74,7 @@ python studio.py
 
 **使用你自己的编程工具。** 导出含 `TASK.md`、`PRODUCT.md`、`checks.json` 和代码的工作包，改好 `index.html` 再导回测试。可选的本机 Ollama 模型能起草需求、方案、测试和修复代码，采用和验收由你决定。
 
-**独立复验交付物。** 在工作台目录对可信产品包执行 `python verify.py path/to/product.zip`，程序会核对验收记录并重新运行浏览器检查，无需原项目数据库。
+**独立复验交付物。** 在工作台目录对可信产品包执行 `python verify.py path/to/product.zip`，程序会核对验收记录并重新运行浏览器检查，无需原项目数据库。免安装版请把命令中的 `python` 换成 `runtime\python\python.exe`。
 
 **按迭代改进研发方法。** 屏宽、重复次数和基础无障碍检查都可按版本保存。工作台支持核对 Spec Kit 和 Playwright 的官方新版本，进行中的迭代沿用原有规则。[方法演进与数据处理](docs/studio.zh-CN.md#方法演进)
 

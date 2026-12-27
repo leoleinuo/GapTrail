@@ -45,6 +45,14 @@ Build distributions from an unmodified npm installation. The packager writes `Ga
 
 [Optional GitHub Actions configuration](tools/test.yml.example) runs the offline checks. Maintainers can install it as `.github/workflows/test.yml` in a checkout with workflow permissions.
 
+## Release procedure
+
+1. Choose the next semantic version. Use `npm version 0.x.y --no-git-tag-version --ignore-scripts` with the intended number. Add the newest entry first in [CHANGELOG.md](CHANGELOG.md). Use the existing naming pattern for published assets so that latest-download links continue to work.
+2. Run the offline checks, install from the lockfile and run the browser journey. On Windows run `python tools/package_studio.py --windows --tag v0.x.y` with the planned tag. This requires matching package and lock versions, a matching changelog and the expected driver. Official runtime ZIPs are pinned by SHA-256 in [windows-runtimes.json](tools/windows-runtimes.json) and cached under `.local/runtimes/`. Verify official checksums, publishers and licenses when updating pins.
+3. Run `python tests/release_smoke.py` and `python tests/release_smoke.py --windows`. Test upgrades on a database copy. Verify `dist/SHA256SUMS.txt`. The Windows ZIP keeps the Node.js runtime and license, plus the Python embeddable distribution with the application folder on its isolated import path.
+4. Commit the reviewed changes. From a clean tree tag that commit with `git tag -a v0.x.y -m "GapTrail Studio v0.x.y"`. Push the branch and tag together with `git push --atomic origin main refs/tags/v0.x.y`. Publish a GitHub Release using `--verify-tag`. Attach both ZIP files, `GapTrail.html` and `SHA256SUMS.txt`. Verify the public downloads and the tagged revision.
+5. Preserve old tags and assets. If a correction is necessary, issue a new patch release. Keep each version in a separate directory and start rollback from the matching database backup.
+
 ## Evidence and privacy
 
 Never include tokens, user history, private repository names or local paths. Use synthetic fixtures in tests. Please keep the example snapshot stable unless a change specifically requires replacing it. Provide the exact public search query and sampling date if you propose an update.

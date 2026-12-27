@@ -12,6 +12,7 @@ from copy import deepcopy
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from . import ROOT
 from . import engine as e
 
 HERE = Path(__file__).resolve().parent
@@ -27,9 +28,11 @@ def dump(obj):
 
 def run_browser(source, cases, policy):
     payload = dump({"source": source, "cases": cases, "policy": policy})
+    bundled_node = ROOT / "runtime/node/node.exe"
+    node = str(bundled_node) if bundled_node.is_file() else "node"
     try:
         result = subprocess.run(
-            ["node", str(HERE / "runner.cjs")],
+            [node, str(HERE / "runner.cjs")],
             input=payload,
             check=False,
             capture_output=True,

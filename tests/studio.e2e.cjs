@@ -62,6 +62,8 @@ async function main() {
     await p.goto(url);
     await wait('create');
     await capture('new');
+    const version = require('../package.json').version;
+    assert.ok((await p.locator('.rail .status').innerText()).includes('v' + version));
     await click('lang');
     await capture('new-en');
     await click('lang');
