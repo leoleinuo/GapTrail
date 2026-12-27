@@ -260,6 +260,33 @@ const receipt = (j) => {
       (j.regressions || []).map((c) => showChecks(c.id, c.title, c.steps)).join('') +
       '</div>'
     : '';
+  const structure = j.qa?.required
+    ? '<div><h3>' +
+      t('验收清单', 'Acceptance checklist') +
+      '</h3>' +
+      j.qa.required
+        .map((term, i) => {
+          const item = latest?.results.find((x) => x.label === 'Required: ' + term);
+          const goal = j.qa.objectives?.[i];
+          return (
+            '<div class="block"><div class="line"><b>' +
+            esc(term) +
+            '</b>' +
+            (item
+              ? badge(
+                  item.ok ? t('结构通过', 'Structure passed') : t('待修复', 'Needs repair'),
+                  item.ok ? 'good' : 'bad',
+                )
+              : '') +
+            '</div>' +
+            (goal ? '<p>' + esc(goal) + '</p>' : '') +
+            '</div>'
+          );
+        })
+        .join('') +
+      (j.qa.verify ? '<small>' + esc(j.qa.verify) + '</small>' : '') +
+      '</div>'
+    : '';
   const activities = j.sessions
     .map(
       (s) =>
@@ -334,6 +361,7 @@ const receipt = (j) => {
       ? '<h3>' + labels().design + '</h3><p>' + esc(j.design.interaction + ' ' + j.design.edge_cases) + '</p>'
       : '') +
     trace +
+    structure +
     activities +
     results +
     (j.review ? '<h3>' + labels().review + '</h3><p>' + esc(j.review.finding) + '</p>' : '') +

@@ -30,6 +30,8 @@ Choose a provider, describe the result and select **Start building**. You can le
 | Review and repair | A new AI session examines the request, implementation and observed evidence. A failure or rejection can trigger two automatic repair attempts with unchanged acceptance tests. |
 | Delivery and feedback | A successful job offers the file and an optional evidence ZIP. Describe one more change to start a new version. The original request, prior feedback and previous product inform the next build. |
 
+For new documents, Studio freezes a list of headings and content objectives before writing. It checks heading order and nonempty bodies. A separate reviewer assesses the meaning of the content against the objectives. Existing jobs retain the checks they were originally given. Start a new request to use the updated criteria.
+
 **Process and verification** links web criteria to browser steps and outcomes. R numbers are current requirements. G numbers are up to eight distinct earlier scenarios. If you intentionally need to break previous behavior, start a fresh request. Each branch reserves a unique minor version. Stopped and failed attempts may leave gaps. Versions are local to each product family.
 
 **Stop** takes effect at a checkpoint, so an in-flight request may finish or incur costs. **Resume** uses the same adapter. If interrupted, reopen the job from the home screen after restarting Studio. After the repair limit, resuming authorizes one additional attempt. If the scope was misunderstood, revise the original request. The download stays locked until the current file, test record and review agree.

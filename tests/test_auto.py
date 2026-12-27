@@ -96,6 +96,15 @@ class Fixture:
                     for n in (1, 2)
                 ]
             }
+        if "sections" in fields:
+            return {
+                "sections": [
+                    {"heading": "Start", "objective": "Prepare a backup"},
+                    {"heading": "Stop", "objective": "Restore after failure"},
+                ]
+            }
+        if "bodies" in fields:
+            return {"bodies": ["- Check a backup.", "- Restore if the check fails."]}
         if "required" in fields:
             return {"required": ["Start", "Stop"], "verify": "Check completeness"}
         if "headers" in fields:
@@ -245,6 +254,39 @@ class WorkflowTests(unittest.TestCase):
             else:
                 j["content"] = "# Title\n## Start\nTODO\n## Stop\n"
             self.assertFalse(w.verify(j)[0])
+
+    def test_document_rubric_is_not_literal_text(self):
+        plan = {
+            "sections": [
+                {"heading": "开场：介绍目的", "objective": "说明流程"},
+                {"heading": "试用", "objective": "提供任务"},
+            ]
+        }
+        with patch("studio.workflow.task", return_value=plan):
+            qa = w.document_plan(None, {})
+        self.assertEqual(qa["required"], ["开场", "试用"])
+        self.assertIn("介绍目的", qa["objectives"][0])
+        j = new() | {
+            "product": {"kind": "report"},
+            "qa": qa,
+            "content": "# 访谈\n## 开场\n- 说明今天要解决什么\n- 讲解安排\n## 试用\n- 输入工时并报价",
+        }
+        self.assertTrue(w.verify(j)[0])
+        for body in (
+            "## 试用\n- 内容\n## 开场\n- 内容",
+            "## 开场\n## 试用\n- 内容",
+            "## 开场\n~~~\n## 试用\n~~~\n- 内容",
+        ):
+            j["content"] = "# 访谈\n" + body
+            self.assertFalse(w.verify(j)[0])
+
+    def test_legacy_document_evidence_still_replays(self):
+        j = new() | {
+            "product": {"kind": "report", "title": "Release"},
+            "qa": {"required": ["Start", "Stop"], "verify": "Check"},
+        }
+        w.run(j, Fixture("report"), lambda: None, passing)
+        self.assertTrue(replay(io.BytesIO(w.bundle(j)))[0])
 
     def test_destructive_rollback_in_generated_guide_is_rejected(self):
         j = new()

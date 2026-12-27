@@ -2,6 +2,16 @@
 
 Each stable release has a Git tag, a GitHub Release and checksums for its downloadable files. Studio follows [Semantic Versioning](https://semver.org/). During 0.x development, a minor release may change how a workspace works. Keep a backup before upgrading.
 
+## 0.4.1 — 2026-12-27
+
+[Download](https://github.com/leoleinuo/GapTrail/releases/tag/v0.4.1) · [Compare with 0.4.0](https://github.com/leoleinuo/GapTrail/compare/v0.4.0...v0.4.1)
+
+- Separate document headings from content goals before writing. Verify each heading, its position and nonempty body. AI review evaluates the meaning of the text, so a useful list can satisfy an objective without copying it verbatim.
+- Show document and CSV acceptance criteria in the evidence panel. Preserve replay for previously delivered 0.4.0 files.
+- Stop Studio and copy the old `.gaptrail/` into the new folder. Existing jobs keep their frozen tests. Start a new request to use the updated document workflow. Keep the 0.4.0 folder for rollback.
+
+**中文说明** · 修复把整句内容要求当成文档标题而误判失败的问题。工作台分开验证章节结构和评审正文，保留旧版复验。关闭程序，将原 `.gaptrail/` 复制到新版目录。旧任务保留原验收标准，重新发起需求可使用新版规则。保留旧目录即可回退。
+
 ## 0.4.0 — 2026-12-27
 
 [Download](https://github.com/leoleinuo/GapTrail/releases/tag/v0.4.0) · [Compare with 0.3.0](https://github.com/leoleinuo/GapTrail/compare/v0.3.0...v0.4.0)

@@ -54,7 +54,7 @@ Use `python3` if needed. Stop with Ctrl+C and back up `.gaptrail/` before upgrad
 | Ask for | Download | Automatic checks |
 | --- | --- | --- |
 | A quote calculator or interactive checklist | `index.html` | Real clicks, values and text in a fresh browser at phone and desktop widths. Script errors, horizontal overflow and missing labels can block delivery. |
-| A launch plan with rollback steps | `document.md` | Title, sections, required terms, unfinished placeholders and selected active markup. |
+| A launch plan with rollback steps | `document.md` | Title, ordered sections with content, unfinished placeholders and selected unsafe markup or commands. |
 | A customer tracker with fictional examples | `data.csv` | Unique headers, required columns, consistent row widths and common spreadsheet formula prefixes. |
 
 Download just the product, or keep the **delivery ZIP** with `START.md` and `delivery.json`. The record includes decisions, test cases, observed results, repairs, AI review and the file’s SHA-256. Inspect it for private information before sharing.
