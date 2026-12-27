@@ -14,6 +14,10 @@ dist/
 *.db-wal
 *.db-shm
 local-runtime.json
+update-settings.json
+gaptrail-next.json
+.gaptrail-stage-*/
+.gaptrail-download-*/
 *.pem
 *.key
 *.gguf

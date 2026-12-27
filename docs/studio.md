@@ -8,7 +8,7 @@ Studio opens on AI delivery. Describe the file you need and preview or download 
 
 - **Windows x64 portable** includes Python, Node.js and Playwright Core. Keep the `runtime/` and `node_modules/` folders intact. For commands in this guide use `runtime\python\python.exe` and `runtime\node\node.exe` in place of `python` and `node`.
 - **Standard ZIP** requires Python 3.10+ and Node.js 20+. Both distributions need an installed Edge or Chrome browser. Extract the entire ZIP into a writable folder.
-- **Upgrading** from 0.2 or 0.3 adds tables for automated work. Stop the old service, keep the old directory and copy `.gaptrail/` into the new folder. If you configured a custom data path, use a separate copy for the new version. [Version history and rollback](../CHANGELOG.md)
+- **Already using Studio?** See [Studio updates](#studio-updates) before starting a newly downloaded version.
 - Double-click `start-studio.cmd` on Windows. On macOS or Linux run `python3 studio.py` in the extracted folder. The terminal shows the local address and database path. Studio opens your browser. Stop the service with Ctrl+C.
 - For a source checkout run `npm ci --ignore-scripts` followed by `python studio.py` from the project root. The Windows launcher tries to install the driver if missing, which requires a connection.
 - To keep a stable bookmark and browser history, run `python studio.py --no-open --port 42865` and open the printed URL. The default port varies. Browser storage depends on the port. SQLite projects use the same folder across ports.
@@ -17,6 +17,26 @@ Studio opens on AI delivery. Describe the file you need and preview or download 
 ## Check the installed version
 
 Run `python studio.py --version` or `.\start-studio.cmd --version` on Windows. The version in the sidebar and `release.json` should match the GitHub tag. For an integrity check, compare your ZIP's SHA-256 with the matching release's `SHA256SUMS.txt`. On Windows, use `Get-FileHash .\GapTrail-Studio-Windows-x64.zip -Algorithm SHA256`.
+
+## Studio updates
+
+**First upgrade from Studio 0.4.x or earlier**
+
+1. Save edits, let tasks finish and press Ctrl+C in the terminal to stop Studio. Back up the entire `.gaptrail/` directory containing `studio.sqlite3`, including hidden files.
+2. Download the matching Studio ZIP from the [latest stable release](https://github.com/leoleinuo/GapTrail/releases/latest). Extract it to a fresh folder and keep the old installation.
+3. Before starting the new version, copy the backup next to its `studio.py`. Check the path is `.gaptrail/studio.sqlite3`. Launch Studio and check your projects in **Projects** and tasks in **AI delivery**. Point any existing desktop shortcut at the new `start-studio.cmd`.
+
+**From Studio 0.5.0 onward**
+
+Select **Check for updates** at the bottom of the sidebar. On a narrow screen open the top-left menu first. When a stable release is available, save edits in every window, let tasks finish and choose **Update now**. Keep Studio and the terminal open. Writes pause during installation.
+
+- The updater requests public GitHub release information only when you ask. It sends no project files, model settings or keys. Upstream checks in **Methods** are independent.
+- Studio downloads the matching ZIP, checks its size and SHA-256 against GitHub's release metadata, extracts to a sibling folder and verifies a SQLite backup. Local runtime and update settings are copied too. A conflicting destination or incorrect cached ZIP stops the update without overwriting it.
+- After a successful startup check the browser switches to the new local address. The port changes, so browser preferences and research history tied to the old port stay there. Keep the version folders together to keep using the original launcher. If the tab loses contact, open the latest local address in the terminal.
+- Downloads go to `Downloads` in your home directory or, if absent, the parent of the installation. For an existing writable folder of your choice, set `downloads` to its absolute path in the private file `.gaptrail/update-settings.json`.
+- Windows x64 portable and standard releases support one-click upgrades with the default workspace. Source checkouts and custom data directories offer version checks and a manual download. Stop the service and use a separate copy of the workspace for the new version. Download the standalone research file separately.
+
+**Rollback** · Stop the new version. In the previous version’s folder, run `.\start-studio.cmd --this-version` on Windows or `python3 studio.py --this-version` on macOS or Linux. For versions before 0.5.0, start the old launcher normally. This opens the earlier workspace snapshot. Later edits in each folder remain separate.
 
 ## AI delivery
 
@@ -132,7 +152,7 @@ The verifier checks the source, suite, policy and approvals for internal consist
 
 ## Data and trust
 
-- Studio listens on `127.0.0.1`. Projects live in `.gaptrail/studio.sqlite3`. Override the directory with `--data` or `GAPTRAIL_HOME`. Stop the server and back up the whole data directory before changing installations. Restore that directory into the new installation. A product ZIP cannot restore your workspace.
+- Studio listens on `127.0.0.1`. Projects live in `.gaptrail/studio.sqlite3`. Override the directory with `--data` or `GAPTRAIL_HOME`. For a manual upgrade, stop the server and back up the whole data directory. Restore that directory into the new installation. A product ZIP cannot restore your workspace.
 - This is a single-user service. SQLite data is stored unencrypted. Protect the OS account and keep the service off public networks. Run only inspected, trusted code. Browser restrictions cannot make hostile code safe. Review names, costs, screenshots, feedback, research and source before sharing archives.
 - Live scans and enabled version checks contact GitHub. See [research data handling](guide.md#data-handling) for query terms, repository names and local history. Treat external issues as unverified input.
 - **Draft with AI** is optional in guided projects. Prepare a trusted local [Ollama](https://docs.ollama.com/api) model and save the draft. Studio queries the model list on `127.0.0.1:11434`. Generation sends current and previous stage documents, research excerpts, feedback, pending defects and source during Development. Check that the chosen model runs locally. Inspect before applying. A draft cannot approve stages or certify test results.

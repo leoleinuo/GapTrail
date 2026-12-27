@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const { mkdtempSync, existsSync } = require('node:fs');
 const { tmpdir } = require('node:os');
 const { join, resolve } = require('node:path');
-const { once } = require('node:events');
+const { createInterface } = require('node:readline');
 
 async function main() {
   const root = resolve(__dirname, '..');
@@ -32,8 +32,12 @@ async function main() {
   });
   const errs = [];
   try {
-    const text = String((await once(cp.stdout, 'data'))[0]);
-    const url = text.match(/http:\/\/127\.0\.0\.1:\d+\//)[0];
+    let url;
+    for await (const line of createInterface({ input: cp.stdout })) {
+      url = line.match(/http:\/\/127\.0\.0\.1:\d+\//)?.[0];
+      if (url) break;
+    }
+    assert.ok(url, 'Studio exited before reporting its local address');
     console.log('Studio', url);
     b = await chromium.launch({ executablePath: exe, headless: true, chromiumSandbox: true });
     p = await b.newPage({

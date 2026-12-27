@@ -2,6 +2,17 @@
 
 Each stable release has a Git tag, a GitHub Release and checksums for its downloadable files. Studio follows [Semantic Versioning](https://semver.org/). During 0.x development, a minor release may change how a workspace works. Keep a backup before upgrading.
 
+## 0.5.0 — 2026-12-27
+
+[Download](https://github.com/leoleinuo/GapTrail/releases/tag/v0.5.0) · [Compare with 0.4.1](https://github.com/leoleinuo/GapTrail/compare/v0.4.1...v0.5.0)
+
+- Open **Check for updates** in the sidebar to query the latest stable GapTrail Studio release. Updates are user-initiated. There is no background polling of GitHub.
+- **Update now** verifies the matching ZIP against GitHub's published SHA-256, extracts to a sibling folder, backs up the SQLite workspace, copies local runtime settings and checks the new server before switching. Active jobs or writes block the update.
+- Packaged installations with their default data directory can upgrade in place from the UI. The original launcher follows successful upgrades. Run that folder's launcher with `--this-version` to reopen its original data. Source checkouts and custom workspaces get release links.
+- **First upgrade from 0.4.x or earlier** · Stop the old service, extract the whole new ZIP separately and copy the old `.gaptrail/` folder into the new folder before launching. Keep both folders. [Upgrade and rollback](docs/studio.md#studio-updates)
+
+**中文说明** · 新增侧栏「检查更新」。旧版本需先独立解压一次新版并复制 `.gaptrail/`。以后使用默认数据目录的发行版可直接在工作台升级，保留旧目录和升级前的数据。源码和自定义数据目录请手动升级。[升级与回退](docs/studio.zh-CN.md#工作台更新)
+
 ## 0.4.1 — 2026-12-27
 
 [Download](https://github.com/leoleinuo/GapTrail/releases/tag/v0.4.1) · [Compare with 0.4.0](https://github.com/leoleinuo/GapTrail/compare/v0.4.0...v0.4.1)

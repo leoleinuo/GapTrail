@@ -33,7 +33,9 @@
 
 > **Try it** · Build a mobile-friendly project quote calculator. Multiply hours by the hourly rate, then apply a percentage discount. Reject blank and negative inputs. Ten hours at 50 with a 10% discount should give 450.00.
 
-No model available? Choose **Guided workflow → Delivery estimator** to explore browser testing, review and release with an editable example. [Guided walkthrough](docs/studio.md#reproduce-a-repair) · [Upgrade and rollback](CHANGELOG.md)
+No model available? Choose **Guided workflow → Delivery estimator** to explore browser testing, review and release with an editable example. [Guided walkthrough](docs/studio.md#reproduce-a-repair)
+
+**Already installed?** From v0.5.0, packaged releases using the default workspace support **Check for updates → Update now** in the sidebar. For earlier versions, stop Studio, extract the new ZIP separately and copy the entire old `.gaptrail/` folder before first launch. [Migration and rollback](docs/studio.md#studio-updates)
 
 <details>
 <summary><strong>Run from source</strong></summary>

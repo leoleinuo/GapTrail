@@ -5,12 +5,15 @@ import json
 import os
 import re
 import secrets
+import subprocess
+import sys
 import webbrowser
+from contextlib import nullcontext
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import BoundedSemaphore, Timer
 
-from studio import VERSION, assist
+from studio import VERSION, assist, upgrade
 from studio import engine as e
 from studio.jobs import Jobs
 from studio.store import Conflict, Store, dump, package
@@ -87,7 +90,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def handle_request(self, post=False):
         try:
-            self.dispatch(post)
+            if post and self.path != "/api/studio-update":
+                with self.server.updater.writing():
+                    self.dispatch(post)
+            else:
+                self.dispatch(post)
         except Conflict:
             self.reply({"error": "conflict"}, code=409)
         except e.Invalid as ex:
@@ -96,7 +103,7 @@ class Handler(BaseHTTPRequestHandler):
             self.reply({"error": "missing"}, code=404)
         except (ValueError, TypeError, UnicodeError):
             self.reply({"error": "invalid"}, code=400)
-        except (BrokenPipeError, ConnectionResetError):
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             pass
         except Exception:  # noqa: BLE001 - return a generic error at the HTTP boundary
             self.reply({"error": "internal"}, code=500)
@@ -117,7 +124,7 @@ class Handler(BaseHTTPRequestHandler):
                 )
             if path == "/research":
                 return self.reply(research(), "text/html; charset=utf-8")
-            if path in ("/app.js", "/auto.js", "/style.css"):
+            if path in ("/app.js", "/auto.js", "/updates.js", "/style.css"):
                 return self.reply(
                     (STATIC / path[1:]).read_bytes(),
                     "text/javascript; charset=utf-8"
@@ -143,6 +150,16 @@ class Handler(BaseHTTPRequestHandler):
             e.require(0 < length <= 2500000, "size")
             req = json.loads(self.rfile.read(length), parse_constant=lambda _: None)
             e.require(isinstance(req, dict), "invalid")
+            if path == "/api/studio-update":
+                if req.get("action") == "check" and set(req) == {"action"}:
+                    return self.reply(self.server.updater.check())
+                if req.get("action") == "install" and set(req) == {
+                    "action",
+                    "ticket",
+                    "version",
+                }:
+                    return self.reply(self.server.updater.start(req))
+                raise e.Invalid("invalid")
             if path == "/api/jobs":
                 return self.reply(jobs.create(req))
             if re.fullmatch(r"/api/jobs/[a-f0-9]{16}", path):
@@ -176,6 +193,8 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     result = store.change(parts[3], req.get("revision"), action, data)
                 return self.reply(result)
+        elif path == "/api/studio-update":
+            return self.reply(self.server.updater.status())
         elif path == "/api/providers":
             return self.reply({"available": jobs.providers.detect()})
         elif re.fullmatch(r"/api/jobs/[a-f0-9]{16}(/(product|bundle))?", path):
@@ -188,6 +207,9 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/api/overview":
             overview = store.overview()
             overview["jobs"] = jobs.overview(overview)
+            update = self.server.updater.status()
+            if update["phase"] in upgrade.ACTIVE:
+                overview["upgrade"] = update
             return self.reply(overview)
         elif re.fullmatch(
             r"/api/p/[a-f0-9]{16}(/(package|release/[0-9.]+|source/[0-9]+))?", path
@@ -219,25 +241,14 @@ def serve(folder, port=0):
     server.slot = BoundedSemaphore(1)
     server.store = Store(folder)
     server.jobs = Jobs(server.store, server.slot)
+    server.updater = upgrade.Updater(server)
     return server
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
-        "--version", action="version", version=f"GapTrail Studio {VERSION}"
-    )
-    parser.add_argument(
-        "--data",
-        type=Path,
-        default=Path(os.getenv("GAPTRAIL_HOME", str(ROOT / ".gaptrail"))),
-    )
-    parser.add_argument("--port", type=int, default=0)
-    parser.add_argument("--no-open", action="store_true")
-    args = parser.parse_args()
+def run(args):
     with serve(args.data, args.port) as server:
         home = f"http://127.0.0.1:{server.server_port}/"
-        print("GapTrail Studio", VERSION, home, flush=True)
+        print(f"GapTrail Studio {VERSION} {home}", flush=True)
         print("Local database", server.store.path, flush=True)
         if not args.no_open:
             Timer(0.4, lambda: webbrowser.open(home)).start()
@@ -247,3 +258,57 @@ if __name__ == "__main__":
             pass
         finally:
             server.jobs.close()
+    return server.updater.child
+
+
+def main():
+    if (
+        "--this-version" not in sys.argv
+        and not any(s == "--data" or s.startswith("--data=") for s in sys.argv[1:])
+        and not os.getenv("GAPTRAIL_HOME")
+        and (ROOT / "release.json").is_file()
+    ):
+        target = upgrade.next_install(ROOT)
+        if target != ROOT:
+            return subprocess.call(
+                [*upgrade.command(target), *sys.argv[1:]], cwd=target
+            )
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument(
+        "--version", action="version", version=f"GapTrail Studio {VERSION}"
+    )
+    parser.add_argument(
+        "--data",
+        type=Path,
+        default=Path(os.getenv("GAPTRAIL_HOME") or ROOT / ".gaptrail"),
+    )
+    parser.add_argument("--port", type=int, default=0)
+    parser.add_argument("--no-open", action="store_true")
+    parser.add_argument(
+        "--this-version",
+        action="store_true",
+        help="Start this installation and its original data, ignoring any upgrade.",
+    )
+    args = parser.parse_args()
+    lease = (
+        upgrade.workspace(args.data)
+        if (ROOT / "release.json").is_file()
+        else nullcontext()
+    )
+    try:
+        with lease:
+            child = run(args)
+    except upgrade.UpdateError:
+        print(
+            "GapTrail Studio is already running in this workspace. 请使用已打开的工作台。",
+            flush=True,
+        )
+        return 1
+    return child.wait() if child else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except KeyboardInterrupt:
+        pass

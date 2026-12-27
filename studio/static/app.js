@@ -77,6 +77,7 @@ const actions = () => ({
   feedback: t('开始新迭代', 'New iteration'),
 });
 const glyphs = {
+  update: 'M3 11a9 9 0 0 1 15-6l3 3m0-6v6h-6M21 13a9 9 0 0 1-15 6l-3-3m0 6v-6h6',
   grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   scan: 'M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6',
   gear: 'M4 5h5m4 0h7M4 12h10m4 0h2M4 19h3m4 0h9M9 3v4h4V3zm5 7v4h4v-4zM7 17v4h4v-4z',
@@ -177,6 +178,12 @@ $('modal').onclose = () => {
   $('inside').innerHTML = '';
 };
 const errors = () => ({
+  upgrading: t('升级进行中，请让其他窗口完成更新。', 'An update is in progress in another window.'),
+  update_busy: t(
+    '还有任务或测试在运行，请等它完成后再升级。',
+    'A job or test is active. Try again after it finishes.',
+  ),
+  update_expired: t('更新信息已过期，请重新检查。', 'The offer has expired. Check for updates again.'),
   idea: t('请写下产品需求，最多 4000 字。', 'Describe the outcome in up to 4,000 characters.'),
   unavailable: t(
     '未检测到可用模型，请检查本机服务或客户端。',
@@ -327,7 +334,7 @@ function confirmed() {
 }
 async function route() {
   if (!confirmed()) {
-    history.replaceState(null, '', lastPath || '#home');
+    history.replaceState(null, '', lastPath || '#auto');
     return;
   }
   guard(async () => {
@@ -355,6 +362,7 @@ async function route() {
       lookup = await api('updates', { automatic: true });
     }
     render();
+    if (overview.upgrade && !updateInFlight) await observeUpdate(overview.upgrade);
     lastPath = location.hash;
     window.scrollTo(0, 0);
   });
@@ -420,7 +428,9 @@ function shell(content) {
           .slice(0, 4)
           .map((x) => nav('#p/' + x.id, 'file', esc(x.name)))
           .join('')) +
-    '<div class="spacer"></div><div class="status">' +
+    '<div class="spacer"></div>' +
+    btn('checkStudio', t('检查更新', 'Check for updates'), 'nav', 'update') +
+    '<div class="status">' +
     t('本地服务', 'Local service') +
     ' · v' +
     esc(document.querySelector('meta[name=studio-version]').content) +
@@ -1687,6 +1697,7 @@ function render() {
   );
   $('openNav').setAttribute('aria-label', t('打开菜单', 'Open menu'));
   bind('openNav', () => $('rail').classList.add('visible'));
+  bind('checkStudio', () => openUpdates());
   bind('closeNav', () => $('rail').classList.remove('visible'));
   document
     .querySelectorAll('.nav')

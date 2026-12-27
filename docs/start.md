@@ -10,7 +10,9 @@
 4. 在 **AI 自动交付** 输入一句需求，或点选报价工具、发布清单、客户跟进表任一示例，点击 **开始制作**。通过检查和 AI 评审后可以预览、下载成品或交付资料。要改版时补充反馈，之前的版本依然保留。
 5. 没有模型也可以选择 **手动工作流 → 工期估算器**，体验浏览器测试、体验验收和本地交付。
 
-工作区保存在 `.gaptrail/`，未额外加密。升级前关闭程序并备份整个目录。请勿输入凭据。AI 可能犯错，请检查生成代码、数据、版权和资料后再使用或分享。
+**从旧版升级**　0.4.x 及更早版本需要先停止旧服务，保留旧目录，首次启动新版前把整个 `.gaptrail/` 复制到新版 `studio.py` 旁。0.5.0 起使用默认工作区的发行版可在侧栏点击 **检查更新 → 一键升级**。先保存所有窗口的修改并等待任务完成，升级时保持终端打开。切换成功后原入口会启动新版。保留各版本目录，回退时在旧目录使用 `.\start-studio.cmd --this-version` 或 `python3 studio.py --this-version`。0.4.x 及更早版本直接启动即可。两边后续修改不会自动合并。
+
+工作区保存在 `.gaptrail/`，未额外加密。手动升级前关闭程序并备份整个目录。请勿输入凭据。AI 可能犯错，请检查生成代码、数据、版权和资料后再使用或分享。
 
 ## Get started
 
@@ -20,7 +22,9 @@
 4. In **AI delivery** enter a request or pick an example, then choose **Start building**. Preview or download after checks and AI review. Request a change to create a new version and keep the old one.
 5. Without a model, try **Guided workflow → Delivery estimator** to explore browser tests, approval and local release.
 
-Stop Studio and back up the unencrypted `.gaptrail/` folder before upgrading. Keep credentials out of requests. Review generated files and internal records before use or sharing. AI can make mistakes.
+**Upgrades** · From 0.4.x or earlier, stop Studio, keep the old installation and copy its entire `.gaptrail/` next to the new `studio.py` before first launch. From 0.5.0, use **Check for updates → Update now** in the sidebar with the default workspace. Save all edits, wait for tasks to finish and leave the terminal open. The original launcher follows a successful update. Keep the version folders together. To roll back, run `.\start-studio.cmd --this-version` or `python3 studio.py --this-version` in the earlier folder. Start pre-0.5.0 installations normally. Later edits stay in their respective folders.
+
+Stop Studio and back up the unencrypted `.gaptrail/` folder before a manual upgrade. Keep credentials out of requests. Review generated files and internal records before use or sharing. AI can make mistakes.
 
 See `release.json` for the installed version and `CHANGELOG.md` for upgrade and rollback instructions. 版本信息见 `release.json`，升级和回退说明见 `CHANGELOG.md`。
 

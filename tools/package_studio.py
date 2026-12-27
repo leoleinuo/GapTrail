@@ -31,6 +31,8 @@ RUNTIME = (
     "studio/privacy.py",
     "studio/workflow.py",
     "studio/jobs.py",
+    "studio/upgrade.py",
+    "studio/static/updates.js",
     "studio/static/auto.js",
     "studio/templates/page.html",
     "studio/static/index.html",

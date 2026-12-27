@@ -8,7 +8,7 @@
 
 - **Windows x64 免安装版**内置 Python、Node.js 和 Playwright Core，请保留 `runtime/` 和 `node_modules/`。使用本手册的命令时，将 `python` 和 `node` 分别换成 `runtime\python\python.exe` 和 `runtime\node\node.exe`。
 - **标准版**需要 Python 3.10 及以上、Node.js 20 及以上。两种版本均需安装 Edge 或 Chrome。将整个发行包解压到有写入权限的目录。
-- **从 0.2 或 0.3 升级**时，先停止旧服务，保留原目录，将 `.gaptrail/` 复制到新版目录。使用自定义数据路径时，给新版指定一份独立副本。[版本和回退说明](../CHANGELOG.md)
+- **已经安装过工作台**，首次启动新版前请先阅读[工作台更新](#工作台更新)。
 - Windows 双击 `start-studio.cmd`。macOS 或 Linux 在解压目录执行 `python3 studio.py`。终端显示本机网址和数据库位置，浏览器会自动打开。按 Ctrl+C 停止。
 - 从源码运行时，在项目根目录先执行 `npm ci --ignore-scripts`，再执行 `python studio.py`。Windows 启动器在缺少驱动时会尝试安装，此时需要联网。
 - 需要稳定的书签或调研历史时，执行 `python studio.py --no-open --port 42865`，打开终端给出的地址。未指定端口时系统会选择可用端口，浏览器存储随端口变化，SQLite 项目不受影响。
@@ -17,6 +17,26 @@
 ## 核对安装版本
 
 执行 `python studio.py --version`，Windows 也可以用 `.\start-studio.cmd --version`。侧栏、`release.json` 和 GitHub 发布标签中的版本号应一致。Windows 可用 `Get-FileHash .\GapTrail-Studio-Windows-x64.zip -Algorithm SHA256` 计算校验值，与同一版本的 `SHA256SUMS.txt` 比对。
+
+## 工作台更新
+
+**首次从 0.4.x 或更早的工作台升级**
+
+1. 保存修改，等任务完成，在原终端按 Ctrl+C 停止服务。备份旧版里包含 `studio.sqlite3` 的整个 `.gaptrail/` 目录。隐藏文件也要复制。
+2. 从 [GitHub 正式版](https://github.com/leoleinuo/GapTrail/releases/latest) 下载对应的 Studio ZIP，完整解压到新文件夹。不要覆盖旧目录。
+3. 在首次启动前，将备份复制到新版 `studio.py` 旁边。确认路径是 `.gaptrail/studio.sqlite3`。启动新版，在 **项目空间** 和 **AI 自动交付** 核对原来的项目和任务。使用桌面快捷方式时，将它指向新版的 `start-studio.cmd`。
+
+**从 0.5.0 起**
+
+打开侧栏底部的 **检查更新**。窄屏先打开左上角菜单。有新正式版时，先保存所有窗口的修改，等待任务完成，再点 **一键升级**。保持终端和工作台打开。升级期间暂停写入。
+
+- 检查更新只在点击时向 GitHub 请求公开版本信息，不会上传项目、模型配置或密钥。**研发方法** 里的上游检查独立运行。
+- 工作台按当前发行包类型下载 ZIP，对照 GitHub 提供的大小和 SHA-256 验证，将程序解压到同级新目录，复制并检查 SQLite 数据库，同时保留本机运行配置和更新设置。已有同名版本目录或下载包校验失败时会停止，避免覆盖文件。
+- 新服务启动检查通过后，当前页面会跳转至新版的本机地址。端口会变化，浏览器里按端口保存的调研历史和偏好不会跟着迁移。下次仍可用原入口启动，请保留各版本文件夹。若页面失去连接，先看终端里最新的本机地址。
+- 安装包默认存到用户主目录的 `Downloads`，该文件夹不存在时存到安装目录的上一级。需要指定位置时，在本机 `.gaptrail/update-settings.json` 里将 `downloads` 设置为已有可写文件夹的绝对路径。此设置只保存在本机。
+- 一键升级适用于使用默认数据目录的 Windows x64 免安装版和标准版。源码或自定义数据目录可检查版本并手动升级。先停止服务并备份，给新版使用单独的数据副本。单文件调研版需单独下载。
+
+**回退**　先关闭新版。进入要恢复的旧目录，对 0.5.0 及以上版本执行 `.\start-studio.cmd --this-version`（Windows）或 `python3 studio.py --this-version`（macOS 或 Linux）。更早版本直接正常启动。旧版打开的是升级前的数据，各目录之后的修改不会自动合并。
 
 ## AI 自动交付
 
@@ -132,7 +152,7 @@ python verify.py path/to/product.zip
 
 ## 数据与安全
 
-- 本地服务绑定 `127.0.0.1`。项目保存到 `.gaptrail/studio.sqlite3`。可用 `--data` 或 `GAPTRAIL_HOME` 指定目录。停止服务后备份完整数据目录，升级时将备份复制到新安装目录。产品 ZIP 不能恢复整个工作区。
+- 本地服务绑定 `127.0.0.1`。项目保存到 `.gaptrail/studio.sqlite3`。可用 `--data` 或 `GAPTRAIL_HOME` 指定目录。手动升级前请停止服务并备份完整数据目录，再将备份复制到新安装目录。产品 ZIP 不能恢复整个工作区。
 - 仅供单用户使用。数据存储在本机，未额外加密。请保护操作系统账号，无需向公网开放端口。仅运行自己审查过的代码。浏览器限制无法保证恶意脚本安全。分享前检查简报、姓名、成本、截图、反馈和源码。
 - 只有实查和开启的版本核对需要访问 GitHub。调研检索词、仓库名和浏览器历史见[调研指南](guide.zh-CN.md#数据处理)。把公开 Issue 当作待核实的外部信息。
 - 手动工作流中的 **本机 AI 起草** 为可选项。先在本机准备受信任的 [Ollama](https://docs.ollama.com/api) 模型并保存当前草稿。按钮查询 `127.0.0.1:11434`。生成时会发送当前及之前阶段的文档、调研摘录、反馈和缺陷，开发阶段还包含源码。请确认模型在本机执行。检查候选内容再采用，模型无法批准阶段或代替测试。
